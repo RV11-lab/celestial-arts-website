@@ -660,7 +660,7 @@ if(document.body.classList.contains('fine')){const cv=$('trail'),cx=cv.getContex
   if(pts.length>1)requestAnimationFrame(tick);else{on=false;cx.clearRect(0,0,W2,H2)}}}
 /* in-house orders. SHEET_URL = Google Sheet web app (/exec) in use now; SB_URL/SB_KEY = Supabase for later.
    Both empty = orders not open yet (preview saves in this browser) */
-const SHEET_URL='';
+const SHEET_URL='https://script.google.com/macros/s/AKfycbzInl0068SDi-UMRhrsiF5XC78e8JYlS4y3t_xCkn_rKe-1bg32v8c30hl8ZTBSNP4fOQ/exec';
 const SB_URL='',SB_KEY='';
 const ORDERS_URL=SHEET_URL||SB_URL;
 const sbH=tok=>Object.assign({apikey:SB_KEY,'Content-Type':'application/json'},tok?{Authorization:'Bearer '+tok}:{});
