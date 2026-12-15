@@ -28,12 +28,18 @@ function setup() {
 }
 
 /** The website sends new orders here. */
+function sheet_() {
+  var sh = SpreadsheetApp.getActive().getSheetByName(SHEET);
+  if (!sh) { setup(); sh = SpreadsheetApp.getActive().getSheetByName(SHEET); }
+  return sh;
+}
+
 function doPost(e) {
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
     var d = JSON.parse(e.postData.contents);
-    var sh = SpreadsheetApp.getActive().getSheetByName(SHEET);
+    var sh = sheet_();
     var id = 'CA-' + (1024 + sh.getLastRow());
     var today = Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyy-MM-dd');
     var items = (d.items || []).slice(0, 30).map(function (i) {
@@ -63,7 +69,7 @@ function doPost(e) {
 /** The tracking page asks here: ?id=CA-1025&phone=9840012345 */
 function doGet(e) {
   var p = e.parameter || {};
-  var sh = SpreadsheetApp.getActive().getSheetByName(SHEET);
+  var sh = sheet_();
   var rows = sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, HEAD.length).getValues() : [];
   var id = String(p.id || '').trim().toUpperCase();
   for (var r = 0; r < rows.length; r++) {
