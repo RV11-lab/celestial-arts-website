@@ -28,6 +28,25 @@ function setup() {
 }
 
 /** The website sends new orders here. */
+var ENQ = 'Enquiries';
+var ENQ_HEAD = ['Date', 'Name', 'Phone or email', 'Interested in', 'Message', 'Status'];
+
+/** Enquiries tab, created on first use. */
+function enqSheet_() {
+  var ss = SpreadsheetApp.getActive();
+  var sh = ss.getSheetByName(ENQ);
+  if (!sh) {
+    sh = ss.insertSheet(ENQ);
+    sh.getRange(1, 1, 1, ENQ_HEAD.length).setValues([ENQ_HEAD])
+      .setFontWeight('bold').setBackground('#4a1832').setFontColor('#ffffff');
+    sh.setFrozenRows(1);
+    sh.getRange(2, 6, 1000, 1).setDataValidation(SpreadsheetApp.newDataValidation()
+      .requireValueInList(['New', 'Replied', 'Converted to order', 'Closed'], true).build());
+    sh.setColumnWidth(5, 380);
+  }
+  return sh;
+}
+
 function sheet_() {
   var sh = SpreadsheetApp.getActive().getSheetByName(SHEET);
   if (!sh) { setup(); sh = SpreadsheetApp.getActive().getSheetByName(SHEET); }
@@ -39,6 +58,16 @@ function doPost(e) {
   lock.waitLock(20000);
   try {
     var d = JSON.parse(e.postData.contents);
+    if (d.kind === 'enquiry') {
+      var when = Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyy-MM-dd HH:mm');
+      var erow = [when, clip(d.name, 80), clip(d.contact, 120), clip(d.topic, 80), clip(d.message, 2000), 'New'];
+      enqSheet_().appendRow(erow);
+      MailApp.sendEmail(Session.getEffectiveUser().getEmail(),
+        'New website enquiry from ' + erow[1] + ' (' + erow[3] + ')',
+        'Name: ' + erow[1] + '\nPhone or email: ' + erow[2] + '\nInterested in: ' + erow[3] +
+        '\n\n' + erow[4] + '\n\nOpen your sheet: ' + SpreadsheetApp.getActive().getUrl());
+      return json({ ok: true });
+    }
     var sh = sheet_();
     var id = 'CA-' + (1024 + sh.getLastRow());
     var today = Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyy-MM-dd');

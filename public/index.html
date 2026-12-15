@@ -523,7 +523,10 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){openCart(false);closeQV()}})
 /* preview banner */
 $('pvx').onclick=()=>$('pv').remove();
 /* contact form (preview) */
-$('cform').addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(!f.n.value.trim()||!f.c.value.trim()){$('cnote').textContent='Please add your name and a phone number or email.';return}$('cnote').textContent='Thank you, '+f.n.value.trim()+'. This is a preview, so nothing was sent. Once the site is live, your enquiry will reach the studio directly.'});
+$('cform').addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(!f.n.value.trim()||!f.c.value.trim()){$('cnote').textContent='Please add your name and a phone number or email.';return}const nm=f.n.value.trim(),btn=f.querySelector('button[type=submit]');
+ if(!SHEET_URL){$('cnote').textContent='Thank you, '+nm+'. This is a preview, so nothing was sent. Once the site is live, your enquiry will reach the studio directly.';return}
+ btn.disabled=true;btn.textContent='Sending…';$('cnote').textContent='';
+ fetch(SHEET_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'enquiry',name:nm,contact:f.c.value.trim(),topic:f.t.value,message:f.m.value.trim(),items:[{n:'Enquiry: '+f.t.value,q:1}],phone:f.c.value,pay:'contact',note:f.m.value.trim()})}).then(r=>r.json()).then(r=>{if(!r.ok)throw 0;f.reset();btn.textContent='Sent';$('cnote').textContent='Thank you, '+nm+'. Your message has reached the studio. We reply within one working day.'}).catch(()=>{btn.disabled=false;btn.textContent='Send enquiry';$('cnote').textContent='Sorry, that did not go through. Please try again or message us on WhatsApp.'})});
 renderCart();
 
 /* custom order wizard */
