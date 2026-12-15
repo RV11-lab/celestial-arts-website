@@ -1,0 +1,6 @@
+{
+  // Cloudflare Worker that serves the static site in ./public
+  "name": "celestialarts",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public" }
+}

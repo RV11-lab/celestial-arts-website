@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Celestial Arts website</title>
+<meta name="description" content="Hand-poured resin coasters, magnets, phone holders and photo frames, made in Chennai. Custom orders and corporate gifting.">
+<meta property="og:title" content="Celestial Arts, art beyond imagination">
+<meta property="og:description" content="Hand-poured resin keepsakes, finished in gold. Made by hand in Chennai.">
+<meta property="og:image" content="img/logo.jpg">
+<link rel="icon" href="img/logo-h.jpg">
+<meta name="claude:search" content="A luxury website preview for a hand-poured resin art studio: an opening gallery edged by flowing resin ribbons, a shop with quick view and bag, a five-step bespoke order builder with a live colour pool, corporate gifting, the studio story and contact. Cream, deep plum and gold with a gold crescent moon logo, tabbed pages and a gold cursor with a colour trail. Similar to a boutique jeweller or luxury gift brand.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE quiet luxury, like a fine jeweller: one idea per screen, generous space, few words
+   IDEA a gallery of poured resin, edged in living resin ribbons and gold
+   PICTURE the opening gallery; large photographs everywhere else, never small thumbnails
+   COLOUR cream #f9efe2 ground, plum #4a1832 ink, gold #a8823a for marks only, night plum #2a0f1e bands
+   TYPE Cormorant Garamond 500 for display, Jost 400 for text
+   LAYOUT sticky one-line header (logo, four tabs, bag); each tab a short page; phone stacks */
+:root{color-scheme:light;--bg:#f9efe2;--paper:#fffaf3;--ink:#2f1222;--soft:#6a4a59;--plum:#4a1832;--gold:#a8823a;--gold2:#e2c27c;--card:#f2e4d6;--line:#e2cfbd;--night:#2a0f1e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.7 Jost,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance;color:var(--plum)}
+h1{font-size:clamp(46px,6vw,84px)}
+h2{font-size:clamp(36px,4.4vw,56px)}
+h3{font-size:26px;line-height:1.15}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(56px,8vw,112px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.tint{background:var(--card)}
+.lede{color:var(--soft);max-width:54ch;margin-top:18px;font-size:17.5px}
+.small{font-size:14px;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 30px;border-radius:0;font:500 15px Jost,sans-serif;letter-spacing:.03em;text-decoration:none;border:1px solid var(--plum);cursor:pointer;background:transparent;color:var(--plum);transition:background .25s,color .25s}
+.btn.solid{background:var(--plum);color:var(--bg)}
+.btn:hover{background:var(--plum);color:var(--bg)}
+.btn.solid:hover{background:#5e2342}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.sm{min-height:44px;padding:0 18px;font-size:14px}
+.tlink{display:inline-flex;align-items:center;min-height:52px;color:var(--plum);text-decoration:none;border-bottom:1px solid var(--gold);font-weight:500;font-size:15px;letter-spacing:.03em}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.cta{display:flex;gap:14px 28px;flex-wrap:wrap;align-items:center;margin-top:34px}
+/* preview banner */
+.pv{background:var(--night);color:#e9d6de;font-size:13.5px;text-align:center;padding:8px 48px;position:relative}
+.pv button{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;background:none;color:#e9d6de;font-size:20px;cursor:pointer}
+/* loader */
+#loader{position:fixed;inset:0;z-index:100;background:var(--night);display:grid;place-content:center;justify-items:center;gap:18px;text-align:center;transition:opacity .7s ease,visibility .7s}
+#loader.out{opacity:0;visibility:hidden}
+#loader svg{width:64px;height:64px}
+#loader b{font:500 clamp(36px,6vw,58px)/1 "Cormorant Garamond",serif;color:#f3e2bd;letter-spacing:.04em}
+#loader .track{width:160px;height:1px;background:#ffffff22;overflow:hidden}
+#loader .fill{height:100%;width:0;background:var(--gold2);transition:width .3s ease}
+/* cursor */
+.cur{position:fixed;left:0;top:0;pointer-events:none;z-index:99;border-radius:50%;opacity:0;transition:opacity .3s}
+.cur.dot{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--gold)}
+body.fine .cur{opacity:1}
+body.fine,body.fine a,body.fine button,body.fine label{cursor:none}
+#trail{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:98}
+/* header */
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:16px 22px;padding:10px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:40px;height:40px;flex:none}
+.logo b{display:block;font:500 25px/1 "Cormorant Garamond",serif;color:var(--plum);letter-spacing:.04em;white-space:nowrap}
+.logo i{display:block;font:italic 400 14px/1.3 "Cormorant Garamond",serif;color:var(--gold);margin-top:3px;white-space:nowrap}
+.tabs{display:flex;justify-content:center;gap:4px 34px;flex-wrap:wrap}
+.tabs a{text-decoration:none;font-size:15px;letter-spacing:.03em;padding:12px 0;color:var(--soft);border-bottom:1px solid transparent}
+.tabs a:hover{color:var(--plum)}
+.tabs a[aria-current=page]{color:var(--plum);border-bottom-color:var(--gold)}
+.bag{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 4px 0 10px;border:0;background:none;cursor:pointer;font-size:15px;color:var(--plum)}
+.bag svg{width:22px;height:22px}
+.bag i{font-style:normal;min-width:22px;height:22px;border-radius:11px;background:var(--plum);color:var(--bg);font-size:12px;display:grid;place-items:center;padding:0 6px}
+/* views */
+.view{display:none}.view.on{display:block}
+main{min-height:70vh}
+/* opening */
+.opening{position:relative;min-height:clamp(580px,calc(100svh - 120px),860px);display:flex;align-items:center;overflow:hidden}
+.ostage{position:absolute;top:0;right:0;bottom:0;width:55%}
+.ostage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.otext{position:relative;width:100%;padding:48px max(5vw,16px)}
+.otext>div{max-width:min(470px,38vw)}
+.otext .over{font:italic 400 20px "Cormorant Garamond",serif;color:var(--gold);margin-bottom:14px}
+.ocap{position:absolute;right:max(4vw,16px);bottom:28px;background:rgba(255,250,243,.94);backdrop-filter:blur(6px);padding:14px 18px;min-width:240px;border-top:1px solid var(--gold)}
+.ocap span{font:italic 400 16px "Cormorant Garamond",serif;color:var(--gold)}
+.ocap b{display:block;font:500 22px/1.2 "Cormorant Garamond",serif;color:var(--plum);margin:2px 0 10px}
+.odots{display:flex;gap:4px}
+.odots button{width:30px;height:28px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.odots button::before{content:"";width:24px;height:1px;background:#cdb6a6}
+.odots button[aria-current=true]::before{background:var(--plum);height:2px}
+/* proof */
+.proof{background:var(--night);color:#efe1d6;padding:30px max(5vw,16px)}
+.proof .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;text-align:center}
+.proof b{display:block;font:500 clamp(30px,3.4vw,42px)/1 "Cormorant Garamond",serif;color:var(--gold2)}
+.proof span{font-size:14px;letter-spacing:.03em;color:#cdb4bf}
+/* collection tiles */
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px 40px;flex-wrap:wrap;margin-bottom:36px}
+.head .lede{margin-top:0;max-width:44ch}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.catt{position:relative;display:block;text-decoration:none;overflow:hidden;color:#fff}
+.catt img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .9s ease}
+.catt:hover img{transform:scale(1.05)}
+.catt::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(30,8,20,.62))}
+.catt span{position:absolute;left:18px;right:18px;bottom:16px;z-index:1;font:500 26px/1.1 "Cormorant Garamond",serif;color:#fff}
+.catt small{display:block;font:400 13px Jost,sans-serif;color:#f1e3d9;margin-top:4px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+.duo a{text-decoration:none;display:block}
+.duo img{width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:22px}
+.duo p{color:var(--soft);margin:10px 0 16px;max-width:46ch}
+.duo .tlink{min-height:40px}
+/* shop */
+.chips{display:flex;gap:8px 26px;flex-wrap:wrap;margin-bottom:34px;border-bottom:1px solid var(--line)}
+.chip{min-height:46px;padding:0;border:0;border-bottom:1px solid transparent;margin-bottom:-1px;background:none;cursor:pointer;font-size:15px;color:var(--soft)}
+.chip[aria-pressed=true]{color:var(--plum);border-bottom-color:var(--plum)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 26px}
+.card{display:flex;flex-direction:column;cursor:pointer}
+.card .im{position:relative;overflow:hidden;background:var(--card)}
+.card img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .9s ease}
+.card:hover img{transform:scale(1.04)}
+.tag{position:absolute;left:14px;top:14px;background:var(--paper);color:var(--plum);font-size:12.5px;padding:3px 10px;letter-spacing:.03em}
+.quick{position:absolute;left:14px;right:14px;bottom:14px;opacity:0;transform:translateY(8px);transition:.3s;background:var(--paper);color:var(--plum);border:0;min-height:46px;font-weight:500;cursor:pointer}
+.card:hover .quick,.card:focus-within .quick{opacity:1;transform:none}
+.card h3{margin-top:16px;font-size:24px}
+.card .meta{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-top:4px}
+.card .meta span{font-size:14px;color:var(--soft)}
+.card .meta b{font:500 21px "Cormorant Garamond",serif;color:var(--plum);white-space:nowrap}
+/* quick view */
+#qv{position:fixed;inset:0;z-index:45;display:none;place-items:center;padding:16px;background:#2a0f1e8c}
+#qv.on{display:grid}
+.qvb{background:var(--paper);width:min(980px,100%);max-height:calc(100vh - 32px);overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);position:relative}
+.qvb>img{width:100%;height:100%;min-height:360px;object-fit:cover}
+.qvt{padding:clamp(22px,4vw,44px)}
+.qvt h3{font-size:36px}
+.qvt .pr{font:500 26px "Cormorant Garamond",serif;color:var(--plum);margin:8px 0 16px}
+.qvt ul{padding-left:18px;margin:16px 0;color:var(--soft);font-size:15px}
+.qvx{position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;background:var(--paper);font-size:26px;cursor:pointer;color:var(--plum);z-index:1}
+/* drawer */
+#scrim{position:fixed;inset:0;background:#2a0f1e66;z-index:40;opacity:0;visibility:hidden;transition:.3s}
+#cart{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--paper);z-index:41;transform:translateX(100%);transition:transform .35s ease;display:flex;flex-direction:column}
+body.open #scrim{opacity:1;visibility:visible}body.open #cart{transform:none}
+.ch{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--line)}
+.x{width:44px;height:44px;border:0;background:none;font-size:28px;cursor:pointer;color:var(--plum)}
+#lines{flex:1;overflow:auto;padding:6px 22px}
+.line{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:14px;padding:18px 0;border-bottom:1px solid var(--line);align-items:center}
+.line img{width:76px;height:92px;object-fit:cover}
+.line b{display:block;font:500 20px/1.2 "Cormorant Garamond",serif;color:var(--plum)}
+.line small{color:var(--soft);font-size:13px;display:block}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);margin-top:8px}
+.qty button{width:36px;height:36px;border:0;background:none;cursor:pointer;font-size:18px}
+.qty span{min-width:26px;text-align:center;font-size:15px}
+.qty input{width:56px;border:0;text-align:center;margin:0;min-height:44px;background:none}
+.rm{border:0;background:none;color:var(--soft);font-size:13px;text-decoration:underline;cursor:pointer;padding:6px 0}
+.cf{padding:18px 22px 22px;border-top:1px solid var(--line);display:grid;gap:10px}
+.cf .row{display:flex;justify-content:space-between;font-size:15px}
+.cf .row b{font:500 26px "Cormorant Garamond",serif;color:var(--plum)}
+.empty{padding:48px 0;text-align:center;color:var(--soft)}
+.note{font-size:13.5px;color:var(--soft);font-style:italic}
+/* colour pool */
+.poolw{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,48px);align-items:center;margin-top:8px}
+.pool{position:relative;aspect-ratio:1;max-width:440px;width:100%;margin:0 auto;touch-action:none}
+.pool canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.drops{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+.drop{width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;position:relative;box-shadow:inset -6px -8px 14px rgba(0,0,0,.28),0 6px 12px rgba(63,19,41,.18);transition:transform .2s}
+.drop::after{content:"";position:absolute;left:11px;top:8px;width:14px;height:9px;border-radius:50%;background:rgba(255,255,255,.75);transform:rotate(-25deg)}
+.drop:hover{transform:translateY(-3px)}
+.drop[aria-pressed=true]{outline:2px solid var(--plum);outline-offset:3px}
+.chosen{color:var(--soft);font-size:15px;margin-top:14px;min-height:50px}
+.linkb{border:0;background:none;padding:12px 0;text-decoration:underline;text-underline-offset:4px;cursor:pointer;color:var(--plum);font-size:15px}
+/* wizard */
+.wiz{background:var(--paper);border:1px solid var(--line);padding:clamp(20px,4vw,48px)}
+.prog{display:flex;justify-content:space-between;font-size:13px;letter-spacing:.06em;color:var(--soft)}
+.bar{height:2px;background:var(--line);margin:10px 0 30px}
+.bar i{display:block;height:100%;background:var(--gold);transition:width .4s}
+.stp h3{font-size:32px}
+.stp>p{color:var(--soft);margin:6px 0 24px;font-size:15px}
+.picks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.pick{border:1px solid var(--line);background:var(--bg);padding:0 0 12px;cursor:pointer;text-align:left;transition:border-color .2s}
+.pick img{width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:10px}
+.pick b{display:block;padding:0 12px;font:500 20px/1.2 "Cormorant Garamond",serif;color:var(--plum)}
+.pick small{display:block;padding:0 12px;font-size:13px;color:var(--soft)}
+.pick[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{min-height:46px;padding:6px 16px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px;display:inline-flex;align-items:center;gap:10px}
+.opt[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold);background:#e2c27c22;font-weight:500}
+.opt i{width:30px;height:30px;border-radius:50%;border:1px solid #a8823a88}
+.fl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.fl .full{grid-column:1/-1}
+label.f{display:block;font-weight:500;font-size:15px}
+input,select,textarea{display:block;width:100%;margin-top:6px;font:400 16px Jost,sans-serif;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:0;padding:12px 14px;min-height:50px}
+input[type=file]{padding:10px}
+textarea{min-height:120px;resize:vertical}
+.wiz input,.wiz select,.wiz textarea{background:var(--bg)}
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--line);margin-top:6px;background:var(--bg)}
+.stepper button{width:48px;height:48px;border:0;background:none;font-size:20px;cursor:pointer}
+.stepper input{width:80px;text-align:center;border:0;margin:0;background:none}
+.wnav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
+.est{font-size:15px;color:var(--soft)}.est b{font:500 26px "Cormorant Garamond",serif;color:var(--plum);margin-left:6px;white-space:nowrap}
+.sum{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;font-size:15px;margin:0 0 22px;padding:16px 18px;background:var(--card)}
+.sum dt{color:var(--soft)}.sum dd{margin:0}
+.done{border:1px solid var(--gold);padding:22px;background:var(--paper);margin-top:16px}
+.done pre{white-space:pre-wrap;font:400 15px/1.5 Jost,sans-serif;margin:12px 0 16px;color:var(--soft)}
+.err{color:#a3123a;font-size:15px;margin-top:10px}
+.steps4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin-top:40px}
+.steps4 em{font:italic 400 28px/1 "Cormorant Garamond",serif;color:var(--gold)}
+.steps4 b{display:block;font:500 21px/1.2 "Cormorant Garamond",serif;color:var(--plum);margin-top:8px}
+.steps4 span{font-size:14.5px;color:var(--soft)}
+/* corporate */
+.corp{background:var(--night);color:#f1e5dc}
+.corp h2,.corp h3{color:#f3e2bd}
+.corp .lede,.corp .note,.corp p{color:#d8c2cc}
+.corp .btn{border-color:var(--gold2);color:#f3e2bd}
+.corp .btn.solid,.corp .btn:hover{background:var(--gold2);border-color:var(--gold2);color:var(--night)}
+.corp .steps4 b{color:#f3e2bd}.corp .steps4 span{color:#d8c2cc}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.three img{width:100%;aspect-ratio:4/5;object-fit:cover;margin-bottom:18px}
+.three p{font-size:15px;margin-top:8px}
+.tiers{width:100%;border-collapse:collapse;margin-top:56px;font-size:16px}
+.tiers th,.tiers td{text-align:left;padding:16px 12px;border-bottom:1px solid #5a2a43;vertical-align:top}
+.tiers th{font-weight:500;color:#f3e2bd}
+.tiers td:first-child{font:500 22px "Cormorant Garamond",serif;white-space:nowrap}
+/* story + contact */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:center}
+.story img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.story p+p{margin-top:16px}
+.vals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 30px;margin-top:34px;padding-top:28px;border-top:1px solid var(--line)}
+.vals b{display:block;font:500 22px/1.2 "Cormorant Garamond",serif;color:var(--plum);margin-bottom:4px}
+.vals span{font-size:15px;color:var(--soft)}
+.cgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,96px)}
+.cdl{margin:26px 0 0;display:grid;gap:18px}
+.cdl dt{font-size:13.5px;color:var(--soft);letter-spacing:.03em}.cdl dd{margin:2px 0 0;font:500 21px "Cormorant Garamond",serif;color:var(--plum)}
+form.cf2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+form.cf2 .full{grid-column:1/-1}
+/* footer */
+footer{background:var(--night);color:#cdb4bf;font-size:14.5px}
+.ft{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:28px}
+footer .logo b{color:#f3e2bd}
+footer h4{margin:0 0 10px;font:500 18px "Cormorant Garamond",serif;color:#f3e2bd}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+.fb{border-top:1px solid #4a2a3a;margin-top:40px;padding-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--plum);color:var(--bg);padding:12px 20px;z-index:50;transition:transform .35s;font-size:15px}
+.toast.on{transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#loader,.card img,.catt img,#cart,.bar i{transition:none}}
+@media(max-width:1000px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.picks{grid-template-columns:repeat(3,minmax(0,1fr))}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.ft{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.hd{grid-template-columns:1fr auto}.tabs{grid-column:1/-1;grid-row:2;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:24px;margin:0 -4px}.tabs a{flex:none}
+ .opening{display:block;min-height:0}.ostage{position:relative;width:100%;height:min(62vh,560px)}.otext{padding-top:8px}.otext>div{max-width:none}.ocap{bottom:auto;top:16px;right:16px;min-width:0}
+ .poolw,.split,.cgrid,.qvb{grid-template-columns:minmax(0,1fr)}.qvb>img{min-height:0;aspect-ratio:4/3}.three{grid-template-columns:minmax(0,1fr)}.three>div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:18px;align-items:center}.three img{margin:0;aspect-ratio:1}.steps4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.logo i{display:none}.logo b{font-size:22px}.proof .wrap{gap:10px}.proof span{font-size:12.5px}.duo{grid-template-columns:minmax(0,1fr)}.fl,form.cf2{grid-template-columns:minmax(0,1fr)}.vals{grid-template-columns:minmax(0,1fr)}.grid3{gap:30px 12px}.card h3{font-size:20px}.card .meta{flex-direction:column;gap:0}.quick{display:none}.picks{grid-template-columns:repeat(2,minmax(0,1fr))}.tiers thead{display:none}.tiers tr{display:grid;padding-block:10px;border-bottom:1px solid #5a2a43}.tiers td{border:0;padding:3px 0}.three>div{grid-template-columns:minmax(0,1fr)}.steps4{grid-template-columns:minmax(0,1fr)}.ft{grid-template-columns:minmax(0,1fr)}}
+.logo img{width:auto;height:118px;display:block;margin:-6px 0}
+footer .logo img{height:120px;mix-blend-mode:normal;border-radius:6px}
+#loader .lgo{width:190px;height:auto;border-radius:50%}
+@media(max-width:600px){.logo img{height:84px}}
+.trk{font-size:14.5px;color:var(--soft);text-decoration:none;white-space:nowrap;padding:10px 0}.trk:hover{color:var(--plum)}
+.co{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.cosum{background:var(--paper);border:1px solid var(--line);padding:22px;position:sticky;top:150px}
+.cosum h3{font-size:24px;margin-bottom:10px}.cosum .row{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:6px 0}.cosum .tot{border-top:1px solid var(--line);margin-top:8px;padding-top:12px}.cosum .tot b{font:500 26px "Cormorant Garamond",serif;color:var(--plum)}
+.cstep{background:var(--paper);border:1px solid var(--line);padding:clamp(20px,3vw,34px)}
+.cstep h3{font-size:28px;margin-bottom:4px}.cstep .kick{font-size:13px;letter-spacing:.08em;color:var(--gold);text-transform:uppercase}
+.pay{display:grid;gap:12px;margin:18px 0}.pay label{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);padding:14px 16px;cursor:pointer;background:var(--bg)}.pay label:has(input:checked){border-color:var(--plum)}.pay input{width:auto;margin:4px 0 0}.pay b{display:block;font-weight:500}.pay span{font-size:14px;color:var(--soft)}
+.upi{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:center;padding:18px;background:var(--card);margin-bottom:18px}.upi img{width:200px;height:200px;display:block}.upi b{font:500 30px "Cormorant Garamond",serif;color:var(--plum)}
+.oid{font:500 clamp(36px,5vw,54px)/1 "Cormorant Garamond",serif;color:var(--plum);margin:6px 0 14px}
+.narrow{max-width:820px}.tf{display:grid;grid-template-columns:1fr 1fr auto;gap:14px;align-items:end;margin-top:24px}
+.tl{list-style:none;margin:22px 0 0;padding:0}.tl li{position:relative;padding:0 0 22px 34px;color:var(--soft)}.tl li::before{content:"";position:absolute;left:0;top:5px;width:14px;height:14px;border-radius:50%;border:1px solid var(--line);background:var(--paper)}.tl li::after{content:"";position:absolute;left:7px;top:21px;bottom:2px;width:1px;background:var(--line)}.tl li:last-child::after{display:none}
+.tl li.d{color:var(--ink)}.tl li.d::before{background:var(--gold);border-color:var(--gold)}.tl li.c::before{background:var(--plum);border-color:var(--plum);box-shadow:0 0 0 5px #4a183222}.tl li.c{color:var(--plum);font-weight:500}.tl small{display:block;font-size:13px;color:var(--soft);font-weight:400}
+.tcard{background:var(--paper);border:1px solid var(--line);padding:24px;margin-top:26px}
+.pvn{background:var(--card);border-left:2px solid var(--gold);padding:12px 16px;font-size:14.5px;color:var(--soft);margin-bottom:24px}
+.ord{border:1px solid var(--line);background:var(--paper);padding:18px 20px;margin-bottom:14px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.2fr);gap:18px;align-items:start}
+.ord h4{margin:0;font:500 24px "Cormorant Garamond",serif;color:var(--plum)}.ord p{margin:2px 0;font-size:14.5px;color:var(--soft)}.ord select,.ord input{margin-top:4px;padding:9px 10px;font-size:15px}.ord .btn{min-height:42px;margin-top:10px}
+.badge{display:inline-block;font-size:12.5px;padding:2px 9px;background:var(--card);color:var(--plum);margin-left:6px}.badge.w{background:#f3dccb;color:#8a4a12}
+@media(max-width:860px){.co,.ord{grid-template-columns:minmax(0,1fr)}.cosum{position:static}.tf{grid-template-columns:minmax(0,1fr)}.upi{grid-template-columns:minmax(0,1fr);justify-items:start}.trk{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ecd08a"/><stop offset=".5" stop-color="#b8893a"/><stop offset="1" stop-color="#8a6324"/></linearGradient>
+<symbol id="mk" viewBox="0 0 48 48"><path d="M22.23 6.09A18 18 0 1 0 40.70 30.71A15.5 15.5 0 1 1 22.23 6.09Z" fill="url(#lg)"/><path d="M36 9.5c.35 2.6.9 3.15 3.5 3.5-2.6.35-3.15.9-3.5 3.5-.35-2.6-.9-3.15-3.5-3.5 2.6-.35 3.15-.9 3.5-3.5Z" fill="url(#lg)"/></symbol></defs></svg>
+<div id="loader" role="status" aria-label="Loading Celestial Arts"><img class="lgo" src="img/logo.jpg" alt="" width="1050" height="1066"><div class="track"><div class="fill" id="fill"></div></div></div>
+<canvas id="trail" aria-hidden="true"></canvas><div class="cur dot" id="dot" aria-hidden="true"></div>
+
+<div class="pv" id="pv">Preview site: photos, prices and contact details are placeholders.<button type="button" id="pvx" aria-label="Hide this notice">&times;</button></div>
+<header><div class="hd">
+<a class="logo" href="#home" aria-label="Celestial Arts, home"><img src="img/logo-h.jpg" alt="Celestial Arts, art beyond imagination" width="686" height="546"></a>
+<nav class="tabs" aria-label="Main"><a href="#shop">Shop</a><a href="#bespoke">Bespoke</a><a href="#corporate">Corporate</a><a href="#story">Our story</a><a href="#contact">Contact</a></nav>
+<a class="trk" href="#track">Track order</a><button class="bag" id="bagBtn" type="button" aria-label="Open your bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><i id="count">0</i></button>
+</div></header>
+
+<main>
+<div class="view" id="v-home">
+<section class="opening">
+<div class="ostage"><canvas id="openC" role="img" aria-label="Large photographs of resin pieces, edged by slowly flowing ribbons of plum, rose, blush and gold resin"></canvas>
+<div class="ocap" aria-live="polite"><span id="oNo">No. 01</span><b id="oName">Rose Gold Hexagon Coasters</b><div class="odots" id="odots"></div></div></div>
+<div class="otext"><div>
+<p class="over">Hand-poured resin, finished in gold</p>
+<h1>Art beyond imagination.</h1>
+<p class="lede">Coasters, magnets, phone holders and frames, poured by hand in small batches for your home, the people you love and the clients you value.</p>
+<div class="cta"><a class="btn solid" href="#shop">Shop the collection</a><a class="tlink" href="#bespoke">Design your own</a></div>
+</div></div>
+</section>
+<section class="proof"><div class="wrap">
+<div><b>6+ years</b><span>of pouring resin</span></div>
+<div><b>11,000+</b><span>pieces delivered</span></div>
+<div><b>Every piece</b><span>made by hand</span></div>
+</div></section>
+<section class="band"><div class="wrap">
+<div class="head"><h2>Shop by piece</h2><a class="tlink" href="#shop">View all</a></div>
+<div class="cats">
+<a class="catt" href="#shop" data-cat="Coasters"><img src="img/coasters.jpg" alt="" width="800" height="1000" loading="lazy"><span>Coasters<small>From ₹2,400 a set</small></span></a>
+<a class="catt" href="#shop" data-cat="Fridge magnets"><img src="img/magnets.jpg" alt="" width="800" height="1200" loading="lazy"><span>Fridge magnets<small>From ₹750 a set</small></span></a>
+<a class="catt" href="#shop" data-cat="Phone holders"><img src="img/holders.jpg" alt="" width="800" height="1200" loading="lazy"><span>Phone holders<small>From ₹1,800</small></span></a>
+<a class="catt" href="#shop" data-cat="Photo frames"><img src="img/frames.jpg" alt="" width="800" height="1000" loading="lazy"><span>Photo frames<small>From ₹2,200</small></span></a>
+</div>
+</div></section>
+<section class="band tint"><div class="wrap duo">
+<a href="#bespoke"><img src="img/bespoke.jpg" alt="Pearl-white resin with dried flowers" width="1100" height="733" loading="lazy"><h2>Made to your palette</h2><p>Choose the piece, drop in your colours, add initials or flowers. We send a sample pour for your approval before we begin.</p><span class="tlink">Start a bespoke order</span></a>
+<a href="#corporate"><img src="img/clients.jpg" alt="Two people admiring a blue and gold resin coaster" width="1000" height="666" loading="lazy"><h2>Gifts for your clients</h2><p>Your logo in gold leaf, your brand colours in the resin, delivered boxed to every desk. From 25 pieces.</p><span class="tlink">Corporate gifting</span></a>
+</div></section>
+</div>
+
+<section class="band view" id="v-shop"><div class="wrap">
+<div class="head"><div><h2>The collection</h2><p class="lede">Made to order in 7 to 10 days. Every piece arrives in a gift box with a handwritten card.</p></div></div>
+<div class="chips" id="chips" role="group" aria-label="Filter by piece"></div>
+<div class="grid3" id="prods"></div>
+</div></section>
+
+<section class="band tint view" id="v-bespoke"><div class="wrap">
+<div class="head"><div><h2>Design your own</h2><p class="lede">Five short steps. We reply within one working day with a final price and a sample pour. No payment is taken now.</p></div></div>
+<div class="wiz" id="wiz">
+<div class="prog"><span id="stepNo">STEP 1 OF 5</span><span id="stepName">PIECE</span></div>
+<div class="bar"><i id="barFill" style="width:20%"></i></div>
+<div id="stepBody"></div>
+<div class="wnav"><button class="btn" type="button" id="back">Back</button><span class="est" id="est"></span><button class="btn solid" type="button" id="next">Continue</button></div>
+</div>
+<div class="steps4">
+<div><em>i</em><b>We talk</b><span>Colours, size and budget, confirmed with you by WhatsApp or call.</span></div>
+<div><em>ii</em><b>You approve</b><span>A small test pour in your palette, photographed for you.</span></div>
+<div><em>iii</em><b>We pour</b><span>Set with your inclusions and cured slowly over several days.</span></div>
+<div><em>iv</em><b>It arrives</b><span>Sanded, sealed, signed and gift-boxed to your door.</span></div>
+</div>
+</div></section>
+
+<section class="band corp view" id="v-corporate"><div class="wrap">
+<div class="head"><div><h2>Corporate gifting</h2><p class="lede">A gift your clients keep on their desk for years. Your logo or colours set into the resin, presented in a fitted box with your message.</p></div><button class="btn solid" type="button" id="corpGo">Start a corporate order</button></div>
+<div class="three">
+<div><img src="img/hexart.jpg" alt="An artist holding two hexagonal red and gold resin pieces" width="900" height="1350" loading="lazy"><div><h3>Logo coasters</h3><p>Your logo or monogram in gold leaf inside each coaster, poured in your brand colours.</p></div></div>
+<div><img src="img/holders.jpg" alt="Blue and gold resin with a gold-leaf centre" width="800" height="1200" loading="lazy"><div><h3>Executive desk sets</h3><p>Phone holder, coaster and paperweight in one matched palette, for leadership and key clients.</p></div></div>
+<div><img src="img/gold.jpg" alt="Clear resin with gold flakes" width="800" height="1000" loading="lazy"><div><h3>Festive and event boxes</h3><p>Curated boxes for festivals, launches and milestones, delivered to each recipient.</p></div></div>
+</div>
+<div class="steps4">
+<div><em>i</em><b>Brief</b><span>Tell us the occasion, quantity, budget and date.</span></div>
+<div><em>ii</em><b>Sample</b><span>We pour a sample with your logo and colours for sign-off.</span></div>
+<div><em>iii</em><b>Make</b><span>Every piece poured and finished by hand in our studio.</span></div>
+<div><em>iv</em><b>Deliver</b><span>Boxed with your card, to one office or many addresses.</span></div>
+</div>
+<table class="tiers">
+<thead><tr><th>Order size</th><th>What is included</th><th>Typical lead time</th></tr></thead>
+<tbody>
+<tr><td>25 to 99 pieces</td><td>House palettes, your logo in gold, gift box</td><td>3 weeks</td></tr>
+<tr><td>100 to 499 pieces</td><td>Custom palette in your brand colours, sample approval, printed sleeve</td><td>4 to 5 weeks</td></tr>
+<tr><td>500 pieces and more</td><td>Fully bespoke design, a dedicated contact, delivery to many addresses</td><td>Planned with you</td></tr>
+</tbody>
+</table>
+</div></section>
+
+<section class="band view" id="v-story"><div class="wrap split story">
+<img src="img/studio.jpg" alt="An artist working on a floral resin piece in a bright studio" width="1100" height="733" loading="lazy">
+<div>
+<h2>Light, held still</h2>
+<p class="lede">Celestial Arts began with a fascination for how resin holds light: colour that drifts like clouds at dusk, gold that catches a lamp, a single flower kept for good.</p>
+<p>For more than six years and over 11,000 pieces, everything has been mixed, poured, cured and polished by hand. We keep batches small, so every coaster, frame and magnet gets the attention of a one-off artwork.</p>
+<div class="vals">
+<div><b>Slow-made</b><span>Every pour cures for at least 48 hours before finishing.</span></div>
+<div><b>Real materials</b><span>Gold leaf, pearls and dried flowers.</span></div>
+<div><b>One of one</b><span>Resin moves as it sets, so no two pieces match.</span></div>
+<div><b>Beautifully boxed</b><span>Fitted box, tissue and a handwritten card.</span></div>
+</div>
+</div>
+</div></section>
+
+<section class="band tint view" id="v-contact"><div class="wrap cgrid">
+<div>
+<h2>Talk to us</h2>
+<p class="lede">Questions, gifts or a custom order. We reply within one working day.</p>
+<dl class="cdl">
+<div><dt>WhatsApp</dt><dd>+91 90000 00000</dd></div>
+<div><dt>Email</dt><dd>hello@celestialarts.in</dd></div>
+<div><dt>Studio</dt><dd>Chennai, by appointment</dd></div>
+<div><dt>Hours</dt><dd>Monday to Saturday, 11 am to 7 pm</dd></div>
+</dl>
+</div>
+<form class="cf2" id="cform" novalidate>
+<label class="f">Your name<input type="text" name="n" autocomplete="name" required></label>
+<label class="f">Phone or email<input type="text" name="c" autocomplete="email" required></label>
+<label class="f full">I am interested in<select name="t"><option>A piece from the collection</option><option>A bespoke piece</option><option>Corporate gifting</option><option>Something else</option></select></label>
+<label class="f full">Message<textarea name="m" rows="5"></textarea></label>
+<div class="full"><button class="btn solid" type="submit">Send enquiry</button><p class="note" id="cnote" aria-live="polite"></p></div>
+</form>
+</div></section>
+<section class="band view" id="v-checkout"><div class="wrap">
+<div class="head"><div><h2>Checkout</h2><p class="lede">Two short steps. Pay by UPI or ask us to call you, and we confirm everything on WhatsApp.</p></div></div>
+<div class="co"><div id="coMain"></div><aside class="cosum" id="coSum" aria-label="Order summary"></aside></div>
+</div></section>
+
+<section class="band tint view" id="v-track"><div class="wrap narrow">
+<h2>Track your order</h2>
+<p class="lede">Enter the order number from your confirmation and the phone number you ordered with.</p>
+<form class="tf" id="tform" novalidate><label class="f">Order number<input type="text" id="tid" placeholder="CA-1024" autocomplete="off"></label><label class="f">Phone number<input type="tel" id="tph" inputmode="tel" autocomplete="tel"></label><button class="btn solid" type="submit">Track</button></form>
+<p class="note" id="tdemo">To try it, use the sample order CA-1024 with phone 90000 00000.</p>
+<div id="tout" aria-live="polite"></div>
+</div></section>
+
+<section class="band view" id="v-studio"><div class="wrap">
+<div class="head"><div><h2>Studio orders</h2><p class="lede">Your own order book. Confirm payments, move each order along and add the courier tracking number. Customers see every change on the tracking page.</p></div></div>
+<p class="pvn">Preview: on the live site this page is protected by your password and saves to your own order records. Here it only saves in this browser.</p>
+<div id="sOut"></div>
+</div></section>
+</main>
+
+<div id="park" hidden><div class="poolw" id="poolBox">
+<div class="pool"><canvas id="poolC" role="img" aria-label="A round pool of liquid resin where your chosen colours swirl and mix"></canvas></div>
+<div>
+<p style="font-weight:500">Drop in your colours</p>
+<div class="drops" id="drops" role="group" aria-label="Drop in your colours"></div>
+<p class="chosen" id="chosen" aria-live="polite">Tap a colour and it falls into the pool.</p>
+<button class="linkb" type="button" id="clearCols">Clear my colours</button>
+</div>
+</div></div>
+
+<footer class="band"><div class="wrap">
+<div class="ft">
+<div><a class="logo" href="#home" aria-label="Celestial Arts, home"><img src="img/logo.jpg" alt="Celestial Arts, art beyond imagination" width="1050" height="1066"></a><p style="margin-top:16px;max-width:34ch">Hand-poured resin art from Chennai, for homes, gifts and businesses. 6+ years, 11,000+ pieces, every one made by hand.</p></div>
+<div><h4>Shop</h4><ul><li><a href="#shop" data-cat="Coasters">Coasters</a></li><li><a href="#shop" data-cat="Fridge magnets">Fridge magnets</a></li><li><a href="#shop" data-cat="Phone holders">Phone holders</a></li><li><a href="#shop" data-cat="Photo frames">Photo frames</a></li></ul></div>
+<div><h4>Custom orders</h4><ul><li><a href="#bespoke">Design your own</a></li><li><a href="#corporate">Corporate gifting</a></li></ul></div>
+<div><h4>Studio</h4><ul><li><a href="#story">Our story</a></li><li><a href="#contact">Contact</a></li><li><a href="#track">Track your order</a></li><li><a href="#studio">Studio login</a></li></ul></div>
+</div>
+<div class="fb"><span>&copy; 2026 Celestial Arts</span><span>Preview photographs from Pexels</span></div>
+</div></footer>
+
+<div id="qv" role="dialog" aria-modal="true" aria-labelledby="qvT"><div class="qvb" id="qvb"></div></div>
+<div id="scrim"></div>
+<aside id="cart" aria-label="Your bag" aria-hidden="true">
+<div class="ch"><h3>Your bag</h3><button class="x" type="button" id="closeCart" aria-label="Close bag">&times;</button></div>
+<div id="lines"></div>
+<div class="cf" id="cfoot"></div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'₹'+n.toLocaleString('en-IN');
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* tabs */
+const VIEWS=['home','shop','bespoke','corporate','story','contact','checkout','track','studio'];
+function route(){let h=location.hash.slice(1);if(!VIEWS.includes(h))h='home';document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+h));
+ document.querySelectorAll('.tabs a').forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0);if(typeof openCart==='function')openCart(false);if(typeof closeQV==='function')closeQV()}
+addEventListener('hashchange',route);route();
+if('scrollRestoration' in history)history.scrollRestoration='manual';addEventListener('load',()=>setTimeout(()=>scrollTo(0,0),0));
+/* loader: real image progress, capped */
+{const imgs=[...document.images].filter(i=>i.loading!=='lazy');let done=0;const tot=imgs.length||1;
+ const bump=()=>{done++;$('fill').style.width=Math.min(100,done/tot*100)+'%';if(done>=tot)finish()};
+ let fin=false;function finish(){if(fin)return;fin=true;$('fill').style.width='100%';setTimeout(()=>$('loader').classList.add('out'),rm?0:450)}
+ imgs.forEach(i=>i.complete?bump():(i.addEventListener('load',bump),i.addEventListener('error',bump)));
+ setTimeout(finish,3500)}
+
+/* cursor */
+if(matchMedia('(pointer: fine)').matches&&!rm){document.body.classList.add('fine');
+ const dot=$('dot');
+ addEventListener('mousemove',e=>{dot.style.transform=`translate(${e.clientX}px,${e.clientY}px)`});
+}
+
+/* shop */
+const P=[
+{id:'ocean',n:'Midnight Ocean Coasters',c:'Coasters',d:'Set of 4, cobalt and teal with gold leaf',p:2400,img:'coasters',t:'Bestseller',l:'Deep cobalt and teal drift into one another like the sea at night, with a heart of real gold leaf. Heat-safe for cups and glasses.',x:['Set of 4, each 10 cm across','Cork backing protects your table','Wipe clean with a soft cloth']},
+{id:'rose',n:'Rose Gold Hexagon Coasters',c:'Coasters',d:'Set of 4, blush resin with gold veins',p:2800,img:'hero',l:'Soft blush resin threaded with veins of gold, cut in a clean hexagon. A quiet, elegant set for the coffee table.',x:['Set of 4, each 10 cm across','Gold-painted edges','Cork backing']},
+{id:'bloom',n:'Pressed Bloom Magnets',c:'Fridge magnets',d:'Set of 3 with real pressed flowers',p:900,img:'magnets',t:'New',l:'Real pressed petals held in crystal-clear resin, so a little garden stays on your fridge all year.',x:['Set of 3, each about 5 cm','Strong neodymium magnet','Flowers vary, each set is unique']},
+{id:'gilt',n:'Gilded Pool Magnets',c:'Fridge magnets',d:'Set of 3, clear resin and gold flakes',p:750,img:'gold',l:'Clear resin pools scattered with gold flakes that catch the kitchen light.',x:['Set of 3, each about 5 cm','Strong neodymium magnet','A lovely small gift']},
+{id:'lagoon',n:'Lagoon Phone Holder',c:'Phone holders',d:'Weighted stand with a gold shoreline',p:1800,img:'holders',l:'A weighted desk stand with a sand-gold shoreline around a clear lagoon. Holds any phone upright or sideways.',x:['About 9 × 7 cm base','Felt pads underneath','Fits phones with cases']},
+{id:'botan',n:'Botanical Phone Holder',c:'Phone holders',d:'Pearl-white with dried flowers',p:1900,img:'bespoke',l:'Pearl-white resin with dried flowers and fine gold, for a desk that feels like spring.',x:['About 9 × 7 cm base','Felt pads underneath','Fits phones with cases']},
+{id:'garden',n:'Garden Bloom Photo Frame',c:'Photo frames',d:'Fresh flowers set in clear resin, 5 × 7 in',p:2200,img:'frames',l:'A clear resin frame bordered with preserved flowers. Slip in a favourite photo, or send us one to set in place.',x:['Holds a 5 × 7 in photo','Stands on its own or hangs','Flowers vary, each frame is unique']},
+{id:'crimson',n:'Crimson Marble Photo Frame',c:'Photo frames',d:'Deep red marbling with gold edges, 4 × 6 in',p:2600,img:'hexart',t:'Limited',l:'Deep crimson marbling finished with hand-gilded edges. Made in small numbers.',x:['Holds a 4 × 6 in photo','Hand-gilded edges','Limited batch']}];
+const cats=['All','Coasters','Fridge magnets','Phone holders','Photo frames'];let cat='All';
+function renderShop(){$('chips').innerHTML=cats.map(c=>`<button type="button" class="chip" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join('');
+ $('prods').innerHTML=P.filter(p=>cat==='All'||p.c===cat).map(p=>`<article class="card" data-qv="${p.id}"><div class="im"><img src="img/${p.img}.jpg" alt="${p.n}" loading="lazy" width="800" height="1000">${p.t?`<span class="tag">${p.t}</span>`:''}<button class="quick" type="button" data-qv="${p.id}">Quick view</button></div><h3>${p.n}</h3><div class="meta"><span>${p.d}</span><b>${inr(p.p)}</b></div></article>`).join('')}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){cat=b.dataset.c;renderShop()}});
+renderShop();
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-cat]');if(a){cat=a.dataset.cat;renderShop()}else if(e.target.closest('a[href="#shop"]')&&!e.target.closest('#cart')){cat='All';renderShop()}});
+/* quick view */
+let qq=1,qid=null,lastF=null;
+function openQV(id){const p=P.find(q=>q.id===id);if(!p)return;qid=id;qq=1;lastF=document.activeElement;
+ $('qvb').innerHTML=`<button class="qvx" type="button" id="qvx" aria-label="Close">&times;</button><img src="img/${p.img}.jpg" alt="${p.n}" width="800" height="1000"><div class="qvt"><p class="over" style="font:italic 400 18px 'Cormorant Garamond',serif;color:var(--gold)">${p.c}</p><h3 id="qvT">${p.n}</h3><p class="pr">${inr(p.p)}</p><p>${p.l}</p><ul>${p.x.map(i=>`<li>${i}</li>`).join('')}<li>Made to order in 7 to 10 days, gift-boxed</li></ul><label class="f">Initials or a short gift note (optional)<input type="text" id="qvn" maxlength="40" placeholder="For example, A &amp; R"></label><div style="display:flex;gap:14px;align-items:center;margin-top:20px;flex-wrap:wrap"><span class="stepper"><button type="button" data-qq="-1" aria-label="Fewer">−</button><input type="number" id="qvq" min="1" value="1" aria-label="Quantity"><button type="button" data-qq="1" aria-label="More">+</button></span><button class="btn solid" type="button" id="qvAdd">Add to bag</button></div></div>`;
+ $('qv').classList.add('on');$('qvx').focus()}
+function closeQV(){if(!$('qv').classList.contains('on'))return;$('qv').classList.remove('on');if(lastF)lastF.focus()}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-qv]');if(c&&!e.target.closest('#qv')){openQV(c.dataset.qv);return}
+ if(e.target.id==='qv'||e.target.closest('#qvx'))closeQV();
+ const s2=e.target.closest('[data-qq]');if(s2){qq=Math.max(1,(+$('qvq').value||1)+ +s2.dataset.qq);$('qvq').value=qq}
+ if(e.target.closest('#qvAdd')){qq=Math.max(1,+$('qvq').value||1);const gn=($('qvn').value||'').trim();if(gn&&typeof CO!=='undefined')CO.note=(CO.note?CO.note+'; ':'')+P.find(p=>p.id===qid).n+': '+gn;cart[qid]=(cart[qid]||0)+qq;save();renderCart();closeQV();toast(P.find(p=>p.id===qid).n+' added to your bag')}});
+
+/* cart */
+let cart={};try{cart=JSON.parse(localStorage.getItem('ca-cart')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('ca-cart',JSON.stringify(cart))}catch(e){}};
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)};
+function renderCart(){const ids=Object.keys(cart).filter(k=>P.find(p=>p.id===k)&&cart[k]>0);const n=ids.reduce((s,k)=>s+cart[k],0);$('count').textContent=n;
+ if(!ids.length){$('lines').innerHTML='<p class="empty">Your bag is empty.<br>Find something beautiful in the collection.</p>';$('cfoot').innerHTML='<a class="btn solid" href="#shop" id="toShop">Browse the collection</a>';return}
+ const sub=ids.reduce((s,k)=>s+cart[k]*P.find(p=>p.id===k).p,0);
+ $('lines').innerHTML=ids.map(k=>{const p=P.find(q=>q.id===k);return `<div class="line"><img src="img/${p.img}.jpg" alt="" width="72" height="72"><div><b>${p.n}</b><small>${inr(p.p)} each</small><div class="qty"><button type="button" data-dec="${k}" aria-label="One fewer">−</button><span>${cart[k]}</span><button type="button" data-inc="${k}" aria-label="One more">+</button></div></div><div style="text-align:right"><b>${inr(p.p*cart[k])}</b><button class="rm" type="button" data-rm="${k}">Remove</button></div></div>`}).join('');
+ $('cfoot').innerHTML=`<div class="row"><span>Subtotal</span><b>${inr(sub)}</b></div><div class="row"><span>Gift box and card</span><span>Included</span></div><div class="row"><span>Delivery</span><span>${sub>=3000?'Free':'Calculated at checkout'}</span></div><button class="btn solid" type="button" id="checkout">Checkout</button><p class="note" style="margin:0">Pay by UPI, or ask us to contact you.</p>`}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-add],#cart [data-inc],#cart [data-dec],#cart [data-rm],#checkout,#toShop');if(!t)return;
+ if(t.dataset.add){cart[t.dataset.add]=(cart[t.dataset.add]||0)+1;toast(P.find(p=>p.id===t.dataset.add).n+' added to your bag')}
+ if(t.dataset.inc)cart[t.dataset.inc]++;
+ if(t.dataset.dec)cart[t.dataset.dec]=Math.max(0,cart[t.dataset.dec]-1);
+ if(t.dataset.rm)delete cart[t.dataset.rm];
+ if(t.id==='toShop')openCart(false);
+ if(t.id==='checkout'){openCart(false);location.hash='checkout';return}
+ save();renderCart()});
+function openCart(o){document.body.classList.toggle('open',o);$('cart').setAttribute('aria-hidden',!o);if(o)$('closeCart').focus()}
+$('bagBtn').onclick=()=>openCart(true);$('closeCart').onclick=()=>openCart(false);$('scrim').onclick=()=>openCart(false);
+addEventListener('keydown',e=>{if(e.key==='Escape'){openCart(false);closeQV()}});
+/* preview banner */
+$('pvx').onclick=()=>$('pv').remove();
+/* contact form (preview) */
+$('cform').addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(!f.n.value.trim()||!f.c.value.trim()){$('cnote').textContent='Please add your name and a phone number or email.';return}$('cnote').textContent='Thank you, '+f.n.value.trim()+'. This is a preview, so nothing was sent. Once the site is live, your enquiry will reach the studio directly.'});
+renderCart();
+
+/* custom order wizard */
+const PIECES=[
+{k:'coaster',n:'Coaster set',d:'4 or 6 coasters',img:'coasters',sizes:[['10 cm round',0],['12 cm round',200],['Hexagon',300]],base:2400,unit:'sets'},
+{k:'magnet',n:'Fridge magnets',d:'Sets of 3',img:'magnets',sizes:[['5 cm',0],['6 cm',100],['Initial letter',150]],base:900,unit:'sets'},
+{k:'holder',n:'Phone holder',d:'Desk or bedside',img:'holders',sizes:[['Standard',0],['With pen slot',300]],base:1800,unit:'pieces'},
+{k:'frame',n:'Photo frame',d:'Stand or hang',img:'frames',sizes:[['4 × 6 in',0],['5 × 7 in',400],['8 × 10 in',1200]],base:2200,unit:'pieces'},
+{k:'corp',n:'Corporate gift',d:'Logo pieces in bulk',img:'clients',sizes:[['Logo coaster',0],['Desk set',1600],['Festive box',2400]],base:1200,unit:'pieces'}];
+const COLS=[['Plum','#6b1d45'],['Rose','#d9607f'],['Blush','#f0b8c4'],['Gold','#d4a849'],['Ocean','#2f6fa3'],['Teal','#2f9e9a'],['Emerald','#2f7a5f'],['Midnight','#2c2758']];const HEX=Object.fromEntries(COLS);
+const PRE=[['Plum and blush',['Plum','Blush','Gold']],['Rose quartz',['Rose','Blush','Gold']],['Ocean',['Ocean','Teal','Gold']],['Emerald',['Emerald','Gold']],['Midnight',['Midnight','Plum','Gold']]];
+let poolDrop=()=>{},poolSay=()=>{};
+const INC=[['Gold leaf',150],['Pearls',200],['Dried flowers',250],['Name or initials',100],['Gift box upgrade',300]];
+const NAMES=['PIECE','SIZE AND QUANTITY','COLOURS','DETAILS','REVIEW'];
+const W={step:0,piece:null,size:0,qty:1,cols:[],inc:[],text:'',file:'',notes:'',name:'',contact:'',date:''};
+const piece=()=>PIECES.find(p=>p.k===W.piece);
+function price(){const p=piece();if(!p)return 0;const each=p.base+p.sizes[W.size][1]+W.inc.reduce((s,i)=>s+INC[i][1],0);return each*W.qty}
+const ok=()=>[W.piece,W.qty>=1,W.cols.length>0,true,W.name.trim()&&W.contact.trim()][W.step];
+function body(){const p=piece();
+ if(W.step===0)return `<div class="stp"><h3>Choose your piece</h3><p>Pick the base piece you would like us to make.</p><div class="picks">${PIECES.map(x=>`<button type="button" class="pick" data-piece="${x.k}" aria-pressed="${W.piece===x.k}"><img src="img/${x.img}.jpg" alt="" width="300" height="300" loading="lazy"><b>${x.n}</b><small>${x.d}</small></button>`).join('')}</div></div>`;
+ if(W.step===1)return `<div class="stp"><h3>Size and quantity</h3><p>${esc(p.n)}: choose a size and how many ${p.unit} you need.</p><div class="opts">${p.sizes.map((s,i)=>`<button type="button" class="opt" data-size="${i}" aria-pressed="${W.size===i}">${s[0]}${s[1]?` <small>+${inr(s[1])}</small>`:''}</button>`).join('')}</div><label class="f" style="margin-top:24px">Quantity<br><span class="stepper"><button type="button" data-q="-1" aria-label="Fewer">−</button><input type="number" id="wq" min="1" value="${W.qty}" aria-label="Quantity"><button type="button" data-q="1" aria-label="More">+</button></span></label>${W.piece==='corp'?'<p class="note">Corporate orders start at 25 pieces. Larger orders receive volume pricing.</p>':''}</div>`;
+ if(W.step===2)return `<div class="stp"><h3>Choose your colours</h3><p>Drop colours into the resin and stir them, or start from one of our house palettes.</p><div class="opts">${PRE.map((c,i)=>`<button type="button" class="opt" data-pre="${i}"><i style="background:linear-gradient(135deg,${c[1].map(n=>HEX[n]).join(',')})"></i>${c[0]}</button>`).join('')}</div><div id="poolSlot"></div></div>`;
+ if(W.step===3)return `<div class="stp"><h3>Personal details</h3><p>Add inclusions and anything you would like set into the resin.</p><div class="opts">${INC.map((c,i)=>`<button type="button" class="opt" data-inc="${i}" aria-pressed="${W.inc.includes(i)}">${c[0]} <small>+${inr(c[1])}</small></button>`).join('')}</div><div class="fl" style="margin-top:22px"><label class="f">Name, initials or date in gold<input type="text" id="wt" maxlength="40" value="${esc(W.text)}" placeholder="For example, A &amp; R, 14.02.2027"></label><label class="f">${W.piece==='corp'?'Your logo':'A reference photo'} (optional)<input type="file" id="wf" accept="image/*,.pdf,.svg"></label><label class="f full">Anything else<textarea id="wn" placeholder="Occasion, brand colours, flowers you would like preserved">${esc(W.notes)}</textarea></label></div>${W.file?`<p class="note">Attached: ${esc(W.file)}</p>`:''}</div>`;
+ return `<div class="stp"><h3>Review your order</h3><p>Check the details, then tell us how to reach you.</p><dl class="sum">${summary().map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl><div class="fl"><label class="f">Your name<input type="text" id="wname" autocomplete="name" value="${esc(W.name)}"></label><label class="f">WhatsApp number<input type="tel" inputmode="tel" id="wcon" autocomplete="tel" value="${esc(W.contact)}"></label><label class="f">Needed by (optional)<input type="date" id="wdate" value="${esc(W.date)}"></label></div><div id="wdone"></div></div>`}
+function summary(){const p=piece();return [['Piece',p.n],['Size',p.sizes[W.size][0]],['Quantity',W.qty+' '+p.unit],['Colours',W.cols.join(', ')],['Inclusions',W.inc.map(i=>INC[i][0]).join(', ')||'None'],...(W.text?[['In gold',W.text]]:[]),...(W.file?[['Attachment',W.file]]:[]),...(W.notes?[['Notes',W.notes]]:[]),['Estimate',inr(price())]]}
+function draw(){$('stepNo').textContent=`STEP ${W.step+1} OF 5`;$('stepName').textContent=NAMES[W.step];$('barFill').style.width=(W.step+1)*20+'%';
+ $('stepBody').innerHTML=body();if(W.step===2){$('poolSlot').append($('poolBox'));poolSay()}else $('park').append($('poolBox'));$('back').style.visibility=W.step?'visible':'hidden';$('next').textContent=W.step===4?'Send my order request':'Continue';sync()}
+function sync(){$('next').disabled=!ok();$('est').innerHTML=W.piece?`Estimate<b>${inr(price())}</b>`:''}
+$('wiz').addEventListener('click',e=>{const t=e.target.closest('[data-piece],[data-size],[data-pre],[data-inc],[data-q]');if(!t)return;
+ if(t.dataset.piece){if(W.piece!==t.dataset.piece){W.piece=t.dataset.piece;W.size=0;W.qty=W.piece==='corp'?25:1}draw();return}
+ if(t.dataset.size){W.size=+t.dataset.size}
+ if(t.dataset.pre){W.cols=[];PRE[+t.dataset.pre][1].forEach(n=>poolDrop(n));sync();return}
+ if(t.dataset.inc){const i=+t.dataset.inc;W.inc=W.inc.includes(i)?W.inc.filter(x=>x!==i):[...W.inc,i].sort()}
+ if(t.dataset.q){W.qty=Math.max(1,W.qty+ +t.dataset.q);$('wq').value=W.qty;sync();return}
+ const y=scrollY;draw();scrollTo(0,y)});
+$('wiz').addEventListener('input',e=>{const id=e.target.id,v=e.target.value;
+ if(id==='wq')W.qty=Math.max(1,parseInt(v)||1);if(id==='wt')W.text=v;if(id==='wn')W.notes=v;if(id==='wname')W.name=v;if(id==='wcon')W.contact=v;if(id==='wdate')W.date=v;sync()});
+$('wiz').addEventListener('change',e=>{if(e.target.id==='wf'){W.file=e.target.files[0]?.name||'';draw()}});
+$('back').onclick=()=>{if(W.step){W.step--;draw();$('wiz').scrollIntoView({block:'start'})}};
+$('next').onclick=()=>{if(!ok())return;if(W.step<4){W.step++;draw();$('wiz').scrollIntoView({block:'start'});return}
+ if(W.sent)return;const id=newId(),p=piece();W.sent=id;
+ OD[id]={id,kind:'custom',date:today(),items:[{n:p.n+' (custom)',q:W.qty,p:Math.round(price()/Math.max(1,W.qty))}],total:price(),name:W.name,phone:digits(W.contact),email:/@/.test(W.contact)?W.contact:'',addr:'',city:'',pin:'',note:summary().filter(([a])=>!['Piece','Quantity','Estimate'].includes(a)).map(([a,b])=>a+': '+b).join('; ')+(W.date?'; Needed by: '+W.date:''),pay:'quote',ref:'',status:0,courier:'',awb:'',log:{0:today()}};
+const showDone=id=>{const box=document.createElement('div');box.className='done';box.innerHTML=`<h3>Thank you, your request is in</h3><p style="margin-top:8px">Your order number is</p><p class="oid">${id}</p><p>We will WhatsApp you within one working day with the final price, a sample pour and our UPI payment QR.</p><div class="cta"><a class="btn solid" href="#track" data-track="${id}">Track this request</a></div>`;
+ $('wdone').replaceChildren(box);$('next').disabled=true};
+ if(!ORDERS_URL){if(DEMO){saveO();notify(OD[id]);showDone(id)}else{delete OD[id];W.sent=null;$('wdone').innerHTML='<div class="done">'+SOON+'</div>'}return}
+ const o=OD[id];delete OD[id];$('next').disabled=true;$('next').textContent='Sending…';sendOrder(o).then(r=>{if(!r.ok)throw 0;o.id=r.id;OD[r.id]=o;saveO();notify(o);showDone(r.id)}).catch(()=>{W.sent=null;$('next').disabled=false;$('next').textContent='Try again';toast('Sorry, that did not go through. Please try again or WhatsApp us.')})};
+$('corpGo').onclick=()=>{W.piece='corp';W.size=0;W.qty=25;W.step=1;draw();location.hash='bespoke'};
+draw();
+
+/* colour pool engine, used by the opening and by step 3 */
+function makePool(cv,o={}){const ctx=cv.getContext('2d'),off=document.createElement('canvas'),oc=off.getContext('2d');const N=90;off.width=off.height=N;
+ const R=.44,C=.5;let ps=[],gold=[],drops=[],rip=[],t=0,S=0,run=false,ptr=null;
+ const spawn=(x,y,col,n,sp)=>{for(let i=0;i<n;i++){const a=Math.random()*6.283,s=sp*(.3+Math.random());ps.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,c:col,r:.026+Math.random()*.03})}if(ps.length>2000)ps.splice(0,ps.length-2000)};
+ const inPool=(k=.8)=>{const a=Math.random()*6.283,d=Math.sqrt(Math.random())*R*k;return [C+Math.cos(a)*d,C+Math.sin(a)*d]};
+ if(o.seed!==false){const seedC=['#f0b8c4','#6b1d45','#e8b9c4','#d9607f','#d4a849','#f6dfe4'];for(let i=0;i<1400;i++){const [x,y]=inPool();const v=Math.sin(x*11+Math.sin(y*7)*2.2+y*4);ps.push({x,y,vx:0,vy:0,c:seedC[Math.min(5,Math.floor((v+1)*3))],r:.022+Math.random()*.022})}}
+ for(let i=0;i<46;i++){const [x,y]=inPool();gold.push({x,y,vx:0,vy:0,s:.004+Math.random()*.008,a:Math.random()*3})}
+ function step(){t+=16;
+  const move=p=>{const A=6*p.x+t*.00035,B=5*p.y-t*.00028,D=9*(p.x+p.y)+t*.0002,fx=-5*Math.sin(A)*Math.sin(B)+4.5*Math.cos(D),fy=-(6*Math.cos(A)*Math.cos(B)+4.5*Math.cos(D));p.vx+=(fx*.00035-p.vx)*.04;p.vy+=(fy*.00035-p.vy)*.04;
+   if(ptr){const dx=p.x-ptr.x,dy=p.y-ptr.y,d=Math.hypot(dx,dy);if(d<.13){const k=(1-d/.13)*.16;p.vx+=ptr.vx*k;p.vy+=ptr.vy*k}}
+   p.vx*=.99;p.vy*=.99;p.x+=p.vx;p.y+=p.vy;const dx=p.x-C,dy=p.y-C,d=Math.hypot(dx,dy),m=R-(p.r||.01)*.5;if(d>m){p.x=C+dx/d*m;p.y=C+dy/d*m;const nx=dx/d,ny=dy/d,dot=p.vx*nx+p.vy*ny;p.vx-=2*dot*nx;p.vy-=2*dot*ny}};
+  ps.forEach(move);gold.forEach(move);
+  drops=drops.filter(d=>{d.vy+=.0011;d.y+=d.vy;if(d.y>=d.ty){spawn(d.x,d.ty,d.c,d.n||200,.007);rip.push({x:d.x,y:d.ty,r:0,a:(d.n||200)<150?.35:1});return false}return true});
+  rip=rip.filter(r=>(r.r+=.006,r.a-=.025)>0);if(ptr){ptr.vx*=.6;ptr.vy*=.6}}
+ function paint(){if(!S)return;oc.globalAlpha=1;oc.fillStyle='#f6eadf';oc.fillRect(0,0,N,N);oc.globalAlpha=.42;
+  for(const p of ps){oc.fillStyle=p.c;oc.beginPath();oc.arc(p.x*N,p.y*N,p.r*N,0,6.283);oc.fill()}
+  ctx.clearRect(0,0,S,S);const cx=C*S,cy=C*S,rr=R*S;
+  ctx.fillStyle='rgba(63,19,41,.14)';ctx.beginPath();ctx.ellipse(cx,cy+rr*1.02,rr*.9,rr*.08,0,0,6.283);ctx.fill();
+  ctx.save();ctx.beginPath();ctx.arc(cx,cy,rr,0,6.283);ctx.clip();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.filter=`blur(${Math.round(S*.008)}px)`;ctx.drawImage(off,-S*.02,-S*.02,S*1.04,S*1.04);ctx.filter='none';
+  for(const g of gold){const s=g.s*S;ctx.fillStyle='rgba(230,190,100,.95)';ctx.save();ctx.translate(g.x*S,g.y*S);ctx.rotate(g.a+t*.0002);ctx.fillRect(-s/2,-s/3,s,s*.6);ctx.restore()}
+  for(const r of rip){ctx.strokeStyle=`rgba(255,250,240,${r.a*.8})`;ctx.lineWidth=S*.004;ctx.beginPath();ctx.arc(r.x*S,r.y*S,r.r*S,0,6.283);ctx.stroke()}
+  const gl=ctx.createRadialGradient(cx-rr*.45,cy-rr*.5,0,cx-rr*.45,cy-rr*.5,rr*.9);gl.addColorStop(0,'rgba(255,255,255,.5)');gl.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=gl;ctx.fillRect(0,0,S,S);
+  const sh=ctx.createRadialGradient(cx,cy,rr*.7,cx,cy,rr);sh.addColorStop(0,'rgba(0,0,0,0)');sh.addColorStop(1,'rgba(40,10,25,.22)');ctx.fillStyle=sh;ctx.fillRect(0,0,S,S);ctx.restore();
+  const rim=ctx.createLinearGradient(cx-rr,cy-rr,cx+rr,cy+rr);[[0,'#f6e3a6'],[.45,'#b88a3c'],[.7,'#f1d58e'],[1,'#8f6522']].forEach(([q,c])=>rim.addColorStop(q,c));
+  ctx.strokeStyle=rim;ctx.lineWidth=S*.02;ctx.beginPath();ctx.arc(cx,cy,rr+S*.01,0,6.283);ctx.stroke();
+  for(const d of drops){const g=ctx.createRadialGradient(d.x*S-S*.008,d.y*S-S*.01,0,d.x*S,d.y*S,S*.028);g.addColorStop(0,'#fff');g.addColorStop(.25,d.c);g.addColorStop(1,d.c);ctx.fillStyle=g;ctx.beginPath();ctx.arc(d.x*S,d.y*S,S*(d.sz||.026),0,6.283);ctx.fill()}}
+ const loop=()=>{if(!run)return;step();paint();requestAnimationFrame(loop)};
+ const settle=n=>{for(let i=0;i<n;i++)step();paint()};
+ if(o.seed!==false)for(let i=0;i<180;i++)step();
+ const ro=new ResizeObserver(()=>{S=Math.round(cv.clientWidth*Math.min(devicePixelRatio||1,2));cv.width=cv.height=S;paint()});ro.observe(cv);
+ if(rm)settle(240);else{const io=new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!run){run=true;loop()}else if(!v)run=false});io.observe(cv)}
+ let last=null;cv.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;ptr={x,y,vx:last?(x-last.x):0,vy:last?(y-last.y):0};last={x,y};if(rm){settle(20)}});
+ cv.addEventListener('pointerleave',()=>{ptr=null;last=null});
+ return {drop(c,opt={}){const [x,y]=opt.at||inPool();drops.push({x:opt.x??x,y:opt.y??(.02-Math.random()*.06),vy:opt.vy||0,ty:opt.ty??y,c,n:opt.n,sz:opt.sz});if(rm)settle(120)},
+  clear(){ps=[];for(let k=0;k<6;k++){const [x,y]=inPool();spawn(x,y,'#f0b8c4',40,.003)}if(rm)settle(60)}};
+}
+/* step 3 pool */
+{const pool=makePool($('poolC'));
+ const say=()=>{$('chosen').textContent=W.cols.length?`Your colours: ${W.cols.join(', ')}. Move through the pool to stir them.`:'Tap a colour and it falls into the pool.';
+  document.querySelectorAll('.drop').forEach(b=>b.setAttribute('aria-pressed',W.cols.includes(b.dataset.n)));sync()};poolSay=say;
+ $('drops').innerHTML=COLS.map(([n,c])=>`<button type="button" class="drop" data-n="${n}" data-c="${c}" style="background:radial-gradient(circle at 35% 30%,color-mix(in srgb,${c} 60%,#fff),${c} 60%)" aria-pressed="false" aria-label="Drop ${n.toLowerCase()} into the pool"></button>`).join('');
+ poolDrop=n=>{if(!W.cols.includes(n))W.cols.push(n);pool.drop(HEX[n]);say()};
+ $('drops').addEventListener('click',e=>{const b=e.target.closest('.drop');if(b)poolDrop(b.dataset.n)});
+ $('clearCols').onclick=()=>{W.cols=[];pool.clear();say()};
+}
+/* opening: gallery with flowing resin edge */
+{const cv=$('openC'),c=cv.getContext('2d');const SL=[['hero','Rose Gold Hexagon Coasters'],['coasters','Midnight Ocean Coasters'],['magnets','Pressed Bloom Magnets'],['frames','Garden Bloom Photo Frame'],['hexart','Crimson Marble Collection']];
+ const imgs=SL.map(([f])=>{const i=new Image();i.src='img/'+f+'.jpg';return i});let cur=0,prev=-1,since=0,W=0,H=0,dpr=1,t=0,run=false,last=0;const DUR=5200,FADE=1400;
+ const dust=Array.from({length:46},()=>({x:Math.random(),y:Math.random(),s:.6+Math.random()*1.8,v:.00004+Math.random()*.0001,p:Math.random()*6}));
+ $('odots').innerHTML=SL.map((x,i)=>`<button type="button" data-i="${i}" aria-label="Show ${x[1]}"></button>`).join('');
+ const cap=()=>{$('oNo').textContent='No. 0'+(cur+1);$('oName').textContent=SL[cur][1];document.querySelectorAll('#odots button').forEach((b,i)=>b.setAttribute('aria-current',i===cur))};
+ const go=i=>{if(i===cur)return;prev=cur;cur=i;since=0;cap();if(rm)paint()};
+ $('odots').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+ const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;paint()};
+ const wave=(u,ph,A)=>A*(.55*Math.sin(u*5.5+t*.0007+ph)+.3*Math.sin(u*11-t*.0011+ph*1.7)+.8*Math.sin(u*2+t*.0003+ph*.5));
+ function cover(img,a,k){if(!img.complete||!img.naturalWidth)return;const z=1.14-.12*k,iw=img.naturalWidth,ih=img.naturalHeight,sc=Math.max(W/iw,H/ih)*z,dw=iw*sc,dh=ih*sc;c.globalAlpha=a;c.drawImage(img,(W-dw)/2-(k-.5)*W*.04,(H-dh)/2-(k-.5)*H*.03,dw,dh);c.globalAlpha=1}
+ function paint(){if(!W)return;const vert=W>=H*.75&&innerWidth>860,Lw=vert?W:H,Lh=vert?H:W,A=Math.min(Lw,700)*.035,x0=Lw*.2;
+  const setL=()=>{if(vert)c.setTransform(dpr,0,0,dpr,0,0);else c.setTransform(0,-dpr,dpr,0,0,H*dpr)};
+  const edge=(ph,off)=>{const pts=[];for(let i=0;i<=48;i++){const u=i/48;pts.push([x0-off+wave(u,ph,A),u*Lh])}return pts};
+  c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
+  const B=[edge(2.1,A*3.6),edge(1.3,A*2.5),edge(.6,A*1.3),edge(.2,A*.35),edge(0,0)],cols=['#f6dfe4','#d9607f','#6b1d45','#d4a849'];
+  const band=(a,b)=>{c.beginPath();a.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));for(let i=b.length-1;i>=0;i--)c.lineTo(b[i][0],b[i][1]);c.closePath()};
+  // photo
+  c.save();setL();c.beginPath();B[4].forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.lineTo(Lw+2,Lh+2);c.lineTo(Lw+2,-2);c.closePath();c.clip();c.setTransform(dpr,0,0,dpr,0,0);
+  const k=Math.min(1,since/(DUR+FADE));if(prev>=0&&since<FADE)cover(imgs[prev],1,Math.min(1,(since+DUR)/(DUR+FADE)));cover(imgs[cur],prev>=0?Math.min(1,since/FADE):1,k);
+  const sh=c.createLinearGradient(0,0,W,H);sh.addColorStop(0,'rgba(63,19,41,.10)');sh.addColorStop(1,'rgba(63,19,41,0)');c.fillStyle=sh;c.fillRect(0,0,W,H);c.restore();
+  // resin ribbons
+  c.save();setL();for(let i=0;i<4;i++){band(B[i],B[i+1]);const g=c.createLinearGradient(0,0,0,Lh);g.addColorStop(0,cols[i]);g.addColorStop(.5,i===3?'#f1d58e':cols[i]+'cc');g.addColorStop(1,cols[i]);c.fillStyle=g;c.fill()}
+  c.lineWidth=1.2;c.strokeStyle='rgba(212,168,73,.9)';[B[0],B[2]].forEach(b=>{c.beginPath();b.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke()});
+  c.lineWidth=.8;c.strokeStyle='rgba(255,250,240,.7)';c.beginPath();edge(1.7,A*1.9).forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();c.restore();
+  // gold dust
+  c.setTransform(dpr,0,0,dpr,0,0);for(const d of dust){const a=.35+.45*Math.sin(t*.002+d.p);c.fillStyle=`rgba(226,186,98,${a.toFixed(2)})`;c.beginPath();c.arc(d.x*W,d.y*H,d.s,0,6.283);c.fill()}}
+ const loop=now=>{if(!run)return;const dt=last?Math.min(50,now-last):16;last=now;t+=dt;since+=dt;for(const d of dust){d.y-=d.v*dt;if(d.y<-.02){d.y=1.02;d.x=Math.random()}}
+  if(since>DUR+FADE)go((cur+1)%SL.length);paint();requestAnimationFrame(loop)};
+ imgs.forEach(i=>i.addEventListener('load',paint));new ResizeObserver(size).observe(cv);cap();
+ if(!rm){new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!run){run=true;last=0;requestAnimationFrame(loop)}else if(!v)run=false}).observe(cv)}}
+/* cursor colour trail */
+if(document.body.classList.contains('fine')){const cv=$('trail'),cx=cv.getContext('2d');let pts=[],on=false,W2=0,H2=0;const dpr=Math.min(devicePixelRatio||1,2);
+ const size=()=>{W2=innerWidth;H2=innerHeight;cv.width=W2*dpr;cv.height=H2*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};size();addEventListener('resize',size);
+ const cols=[[107,29,69],[217,96,127],[240,184,196],[212,168,73]];
+ const mix=f=>{const i=Math.min(cols.length-2,Math.floor(f*(cols.length-1))),u=f*(cols.length-1)-i;return cols[i].map((v,j)=>Math.round(v+(cols[i+1][j]-v)*u))};
+ addEventListener('mousemove',e=>{pts.push({x:e.clientX,y:e.clientY,t:performance.now()});if(pts.length>60)pts.shift();if(!on){on=true;requestAnimationFrame(tick)}});
+ function tick(now){pts=pts.filter(p=>now-p.t<420);cx.clearRect(0,0,W2,H2);cx.lineCap='round';
+  for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],f=i/pts.length,age=1-(now-b.t)/420,c=mix(1-f);cx.strokeStyle=`rgba(${c[0]},${c[1]},${c[2]},${(.65*age*f).toFixed(3)})`;cx.lineWidth=2+f*12*age;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}
+  if(pts.length>1)requestAnimationFrame(tick);else{on=false;cx.clearRect(0,0,W2,H2)}}}
+/* in-house orders. Set ORDERS_URL to the Google Sheet web app address to go live; empty = preview, saved in this browser */
+const ORDERS_URL='';
+const DEMO=false; /* true only for the private preview: fake sample order and browser-only saving */
+const SOON='<p>Online ordering opens very soon. Until then, please message us on WhatsApp to order.</p>';
+const sendOrder=o=>fetch(ORDERS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(r=>r.json());
+const ST=['Order received','Payment confirmed','Being made by hand','Finishing and gift boxing','Dispatched','Delivered'];
+const STN=['We have your order and will confirm on WhatsApp.','Thank you, your payment has been received.','Your piece is being poured and cured in our Chennai studio.','Sanded, sealed and boxed with your card.','On its way to you.','Delivered. We hope you love it.'];
+const digits=s=>String(s||'').replace(/\D/g,'').slice(-10);
+let OD={};try{OD=JSON.parse(localStorage.getItem('ca-orders')||'{}')}catch(e){}
+if(DEMO&&!OD['CA-1024'])OD['CA-1024']={id:'CA-1024',kind:'shop',date:'2026-12-08',items:[{n:'Midnight Ocean Coasters',q:1,p:2400}],total:2400,name:'Sample customer',phone:'9000000000',email:'',addr:'Sample address',city:'Chennai',pin:'600001',pay:'upi',ref:'401234567890',status:2,courier:'',awb:'',log:{0:'2026-12-08',1:'2026-12-08',2:'2026-12-09'}};
+const saveO=()=>{try{localStorage.setItem('ca-orders',JSON.stringify(OD))}catch(e){}};
+const today=()=>new Date().toISOString().slice(0,10);
+const fmtD=d=>d?new Date(d+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'';
+function newId(){const n=Object.keys(OD).map(k=>+k.slice(3)||0);return 'CA-'+(Math.max(1024,...n)+1)}
+function notify(o){/* live site: sends email + WhatsApp alert to the studio here */toast('Order '+o.id+' placed. The studio has been notified.')}
+function timeline(o){return `<ol class="tl">${ST.map((s,i)=>`<li class="${i<o.status?'d':i===o.status?'c':''}">${i===0&&o.kind==='custom'?'Request received':s}${o.log&&o.log[i]?` <small>${fmtD(o.log[i])}${i===o.status?' · '+(i===0&&o.kind==='custom'?'We will send your final price and payment QR on WhatsApp.':STN[i]):''}</small>`:''}${i===4&&o.status>=4&&o.awb?`<small>${esc(o.courier||'Courier')} tracking number: ${esc(o.awb)}</small>`:''}</li>`).join('')}</ol>`}
+
+/* checkout */
+let CO={step:0,name:'',phone:'',email:'',addr:'',city:'Chennai',pin:'',note:'',pay:'upi',ref:'',done:null};
+const cartLines=()=>Object.keys(cart).filter(k=>cart[k]>0&&P.find(p=>p.id===k)).map(k=>{const p=P.find(q=>q.id===k);return {n:p.n,q:cart[k],p:p.p}});
+const cartTotal=()=>cartLines().reduce((s,l)=>s+l.q*l.p,0);
+function renderCO(){
+ if(CO.done){const o=OD[CO.done];$('coSum').innerHTML=sumHTML(o.items,o.total);
+  $('coMain').innerHTML=`<div class="cstep"><span class="kick">Thank you, ${esc(o.name.split(' ')[0])}</span><p style="margin-top:12px">Your order number is</p><p class="oid">${o.id}</p><p>${o.pay==='upi'?'We will check your UPI payment and confirm on WhatsApp, usually within a few hours.':'We will contact you on WhatsApp shortly to arrange payment.'} Keep your order number to follow your piece as it is made.</p>${timeline(o)}<div class="cta" style="margin-top:8px"><a class="btn solid" href="#track" data-track="${o.id}">Track this order</a><button class="btn" type="button" id="waSend">Send order on WhatsApp</button></div><p class="note" id="waNote"></p></div>`;return}
+ const L=cartLines();if(!L.length){$('coSum').innerHTML='';$('coMain').innerHTML='<div class="cstep"><h3>Your bag is empty</h3><p>Add something from the collection to check out.</p><div class="cta"><a class="btn solid" href="#shop">Browse the collection</a></div></div>';return}
+ $('coSum').innerHTML=sumHTML(L,cartTotal());
+ if(!ORDERS_URL&&!DEMO){$('coMain').innerHTML='<div class="cstep"><h3>Online ordering opens very soon</h3><p>Until then, please message us on WhatsApp with the pieces in your bag and we will take your order personally.</p><div class="cta"><a class="btn solid" href="#contact">Contact us</a></div></div>';return}
+ if(CO.step===0){$('coMain').innerHTML=`<form class="cstep" id="coF" novalidate><span class="kick">Step 1 of 2</span><h3>Your details</h3><p class="note" style="margin:0 0 18px">We use these only to deliver your order and update you on WhatsApp.</p><div class="fl">
+<label class="f">Full name<input name="name" autocomplete="name" value="${esc(CO.name)}" required></label>
+<label class="f">WhatsApp number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" value="${esc(CO.phone)}" required></label>
+<label class="f full">Email (optional)<input name="email" type="email" autocomplete="email" value="${esc(CO.email)}"></label>
+<label class="f full">Delivery address<textarea name="addr" rows="3" autocomplete="street-address" required>${esc(CO.addr)}</textarea></label>
+<label class="f">City<input name="city" autocomplete="address-level2" value="${esc(CO.city)}" required></label>
+<label class="f">Pincode<input name="pin" inputmode="numeric" autocomplete="postal-code" maxlength="6" value="${esc(CO.pin)}" required></label>
+<label class="f full">Gift note or initials (optional)<input name="note" maxlength="80" value="${esc(CO.note)}"></label></div>
+<p class="err" id="coErr" aria-live="polite"></p><div class="cta"><button class="btn solid" type="submit">Continue to payment</button></div></form>`;return}
+ const t=cartTotal();
+ $('coMain').innerHTML=`<div class="cstep"><span class="kick">Step 2 of 2</span><h3>Payment</h3><div class="pay" role="radiogroup">
+<label><input type="radio" name="pay" value="upi" ${CO.pay==='upi'?'checked':''}><div><b>Pay now by UPI</b><span>Scan the QR with GPay, PhonePe, Paytm or any UPI app.</span></div></label>
+<label><input type="radio" name="pay" value="contact" ${CO.pay==='contact'?'checked':''}><div><b>Contact me to pay</b><span>We will WhatsApp you to arrange payment before we begin.</span></div></label></div>
+${CO.pay==='upi'?`<div class="upi"><img src="img/upi-sample.svg" alt="Sample UPI QR code" width="200" height="200"><div><p>Amount to pay</p><b>${inr(t)}</b><p class="note" style="margin:6px 0 0">Sample QR for this preview. Your real UPI QR goes here.</p></div></div>
+<label class="f">UPI reference number (optional)<input id="coRef" inputmode="numeric" maxlength="22" value="${esc(CO.ref)}" placeholder="12-digit number shown after paying"></label><p class="note">This helps us match your payment faster.</p>`:''}
+<div class="wnav" style="border:0;padding-top:8px"><button class="btn" type="button" id="coBack">Back</button><span></span><button class="btn solid" type="button" id="coPlace">${CO.pay==='upi'?'I have paid, place order':'Place order'}</button></div></div>`}
+function sumHTML(L,t){return `<h3>Your order</h3>${L.map(l=>`<div class="row"><span>${esc(l.n)} × ${l.q}</span><span>${inr(l.q*l.p)}</span></div>`).join('')}<div class="row"><span>Gift box and card</span><span>Included</span></div><div class="row"><span>Delivery</span><span>${t>=3000?'Free':'Confirmed on WhatsApp'}</span></div><div class="row tot"><span>Total</span><b>${inr(t)}</b></div>`}
+document.addEventListener('submit',e=>{if(e.target.id!=='coF')return;e.preventDefault();const f=e.target;['name','phone','email','addr','city','pin','note'].forEach(k=>CO[k]=f[k].value.trim());
+ const miss=!CO.name?'your name':digits(CO.phone).length<10?'a 10-digit WhatsApp number':!CO.addr?'your address':!/^\d{6}$/.test(CO.pin)?'a 6-digit pincode':'';
+ if(miss){$('coErr').textContent='Please add '+miss+'.';return}CO.step=1;renderCO();scrollTo(0,0)});
+document.addEventListener('change',e=>{if(e.target.name==='pay'){CO.ref=$('coRef')?$('coRef').value:CO.ref;CO.pay=e.target.value;renderCO()}});
+document.addEventListener('click',e=>{const t=e.target;
+ if(t.id==='coBack'){CO.step=0;renderCO()}
+ if(t.id==='coPlace'&&!t.disabled){if($('coRef'))CO.ref=$('coRef').value.trim();
+  const o={kind:'shop',date:today(),items:cartLines(),total:cartTotal(),name:CO.name,phone:digits(CO.phone),email:CO.email,addr:CO.addr,city:CO.city,pin:CO.pin,note:CO.note,pay:CO.pay,ref:CO.ref,status:0,courier:'',awb:'',log:{0:today()}};
+  const fin=id=>{o.id=id;OD[id]=o;saveO();cart={};save();renderCart();CO.done=id;renderCO();scrollTo(0,0);notify(o)};
+  if(!ORDERS_URL){if(DEMO)fin(newId());else{t.disabled=true;t.insertAdjacentHTML('afterend','<div class="note">'+SOON+'</div>')}return}
+  t.disabled=true;t.textContent='Placing your order…';sendOrder(o).then(r=>{if(!r.ok)throw 0;fin(r.id)}).catch(()=>{t.disabled=false;t.textContent='Try again';toast('Sorry, that did not go through. Please try again or WhatsApp us.')})}
+ if(t.id==='waSend')$('waNote').textContent='Preview: once your WhatsApp number is added, this opens WhatsApp with the order details ready to send to the studio.';
+ const tr=t.closest('[data-track]');if(tr){$('tid').value=tr.dataset.track;const o=OD[tr.dataset.track];if(o)$('tph').value=o.phone;setTimeout(()=>showTrack(),0)}});
+
+/* tracking */
+function showTrack(){const id=$('tid').value.trim().toUpperCase().replace(/^CA-?/,'CA-');
+ if(!ORDERS_URL&&!DEMO){$('tout').innerHTML='<div class="tcard">'+SOON+'</div>';return}
+ if(ORDERS_URL&&!(DEMO&&id==='CA-1024')){$('tout').innerHTML='<div class="tcard"><p>Looking up your order…</p></div>';fetch(ORDERS_URL+'?id='+encodeURIComponent(id)+'&phone='+digits($('tph').value)).then(r=>r.json()).then(r=>trackOut(r.ok?r.order:null)).catch(()=>trackOut(null));return}
+ const o=OD[id];trackOut(o&&digits($('tph').value)===o.phone?o:null)}
+function trackOut(o){
+ if(!o){$('tout').innerHTML='<div class="tcard"><p>We could not find that order. Check the number and the phone you ordered with, or <a href="#contact">contact us</a>.</p></div>';return}
+ $('tout').innerHTML=`<div class="tcard"><span class="kick" style="font-size:13px;letter-spacing:.08em;color:var(--gold)">ORDER ${o.id} · PLACED ${fmtD(o.date).toUpperCase()}</span><h3 style="margin-top:6px">${typeof o.items==='string'?esc(o.items):o.items.map(i=>esc(i.n)+(i.q>1?' × '+i.q:'')).join(', ')}</h3>${timeline(o)}</div>`}
+if(!DEMO&&$('tdemo'))$('tdemo').remove();
+$('tform').addEventListener('submit',e=>{e.preventDefault();showTrack()});
+
+/* studio dashboard */
+function renderStudio(){if(ORDERS_URL||!DEMO){$('sOut').innerHTML='<p>Your orders are in your Google Sheet. Open it to confirm payments, change each order’s status and add tracking numbers. Customers see the changes on the tracking page.</p>';return}const ids=Object.keys(OD).sort((a,b)=>(+b.slice(3))-(+a.slice(3)));
+ $('sOut').innerHTML=ids.map(id=>{const o=OD[id];return `<div class="ord" data-o="${id}"><div><h4>${id}<span class="badge ${o.status===0?'w':''}">${o.kind==='custom'?'Custom request':o.status===0?(o.pay==='upi'?'Check UPI payment':'Call to arrange payment'):ST[o.status]}</span></h4><p>${fmtD(o.date)} · ${o.items.map(i=>esc(i.n)+' × '+i.q).join(', ')}</p><p><b style="color:var(--plum)">${inr(o.total)}</b>${o.kind==='custom'?' (estimate)':''} · ${o.pay==='upi'?'UPI'+(o.ref?' ref '+esc(o.ref):''):o.pay==='quote'?'Quote to send':'Pay on contact'}</p></div>
+<div><p><b style="color:var(--ink)">${esc(o.name)}</b></p><p>${esc(o.phone)}${o.email?' · '+esc(o.email):''}</p><p>${esc(o.addr||'')}${o.city?', '+esc(o.city):''} ${esc(o.pin||'')}</p>${o.note?`<p>Note: ${esc(o.note)}</p>`:''}</div>
+<div><label class="f" style="font-size:14px">Status<select data-s>${ST.map((s,i)=>`<option value="${i}" ${i===o.status?'selected':''}>${s}</option>`).join('')}</select></label><div class="fl" style="gap:8px;margin-top:8px"><label class="f" style="font-size:14px">Courier<input data-c value="${esc(o.courier||'')}" placeholder="e.g. DTDC"></label><label class="f" style="font-size:14px">Tracking no.<input data-a value="${esc(o.awb||'')}"></label></div><button class="btn sm" type="button" data-save>Save and update customer</button></div></div>`}).join('')||'<p>No orders yet.</p>'}
+$('sOut').addEventListener('click',e=>{const b=e.target.closest('[data-save]');if(!b)return;const box=b.closest('[data-o]'),o=OD[box.dataset.o];const s=+box.querySelector('[data-s]').value;
+ if(s!==o.status){o.log=o.log||{};for(let i=0;i<=s;i++)if(!o.log[i])o.log[i]=today();for(let i=s+1;i<ST.length;i++)delete o.log[i];o.status=s}
+ o.courier=box.querySelector('[data-c]').value.trim();o.awb=box.querySelector('[data-a]').value.trim();saveO();renderStudio();toast(o.id+' updated. The customer sees it on the tracking page.')});
+
+/* view hooks */
+function onView(){const h=location.hash.slice(1);if(h==='checkout'){if(CO.done&&cartLines().length){CO.done=null;CO.step=0}renderCO()}if(h==='studio')renderStudio()}
+addEventListener('hashchange',onView);onView();
+}
+</script>
+</body></html>
