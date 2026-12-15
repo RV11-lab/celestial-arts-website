@@ -658,14 +658,16 @@ if(document.body.classList.contains('fine')){const cv=$('trail'),cx=cv.getContex
  function tick(now){pts=pts.filter(p=>now-p.t<420);cx.clearRect(0,0,W2,H2);cx.lineCap='round';
   for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],f=i/pts.length,age=1-(now-b.t)/420,c=mix(1-f);cx.strokeStyle=`rgba(${c[0]},${c[1]},${c[2]},${(.65*age*f).toFixed(3)})`;cx.lineWidth=2+f*12*age;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}
   if(pts.length>1)requestAnimationFrame(tick);else{on=false;cx.clearRect(0,0,W2,H2)}}}
-/* in-house orders, saved in Supabase. Empty SB_URL = orders not open yet (preview saves in this browser) */
+/* in-house orders. SHEET_URL = Google Sheet web app (/exec) in use now; SB_URL/SB_KEY = Supabase for later.
+   Both empty = orders not open yet (preview saves in this browser) */
+const SHEET_URL='';
 const SB_URL='',SB_KEY='';
-const ORDERS_URL=SB_URL;
+const ORDERS_URL=SHEET_URL||SB_URL;
 const sbH=tok=>Object.assign({apikey:SB_KEY,'Content-Type':'application/json'},tok?{Authorization:'Bearer '+tok}:{});
 const rpc=(fn,body)=>fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:sbH(),body:JSON.stringify(body)}).then(async r=>{if(!r.ok)throw 0;return r.json()});
 const DEMO=false; /* true only for the private preview: fake sample order and browser-only saving */
 const SOON='<p>Online ordering opens very soon. Until then, please message us on WhatsApp to order.</p>';
-const sendOrder=o=>rpc('place_order',{p:o}).then(id=>({ok:!!id,id}));
+const sendOrder=o=>SHEET_URL?fetch(SHEET_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(r=>r.json()):rpc('place_order',{p:o}).then(id=>({ok:!!id,id}));
 const ST=['Order received','Payment confirmed','Being made by hand','Finishing and gift boxing','Dispatched','Delivered'];
 const STN=['We have your order and will confirm on WhatsApp.','Thank you, your payment has been received.','Your piece is being poured and cured in our Chennai studio.','Sanded, sealed and boxed with your card.','On its way to you.','Delivered. We hope you love it.'];
 const digits=s=>String(s||'').replace(/\D/g,'').slice(-10);
@@ -722,7 +724,7 @@ document.addEventListener('click',e=>{const t=e.target;
 /* tracking */
 function showTrack(){const id=$('tid').value.trim().toUpperCase().replace(/^CA-?/,'CA-');
  if(!ORDERS_URL&&!DEMO){$('tout').innerHTML='<div class="tcard">'+SOON+'</div>';return}
- if(ORDERS_URL&&!(DEMO&&id==='CA-1024')){$('tout').innerHTML='<div class="tcard"><p>Looking up your order…</p></div>';rpc('track_order',{p_order_no:id,p_phone:digits($('tph').value)}).then(o=>trackOut(o||null)).catch(()=>trackOut(null));return}
+ if(ORDERS_URL&&!(DEMO&&id==='CA-1024')){$('tout').innerHTML='<div class="tcard"><p>Looking up your order…</p></div>';(SHEET_URL?fetch(SHEET_URL+'?id='+encodeURIComponent(id)+'&phone='+digits($('tph').value)).then(r=>r.json()).then(r=>r.ok?r.order:null):rpc('track_order',{p_order_no:id,p_phone:digits($('tph').value)})).then(o=>trackOut(o||null)).catch(()=>trackOut(null));return}
  const o=OD[id];trackOut(o&&digits($('tph').value)===o.phone?o:null)}
 function trackOut(o){
  if(!o){$('tout').innerHTML='<div class="tcard"><p>We could not find that order. Check the number and the phone you ordered with, or <a href="#contact">contact us</a>.</p></div>';return}
@@ -738,7 +740,8 @@ const SM=()=>remote()?RM:OD;
 function studioLogin(msg){$('sOut').innerHTML=`<form class="cstep" id="sLogin" style="max-width:440px"><h3>Studio login</h3><p class="note" style="margin:0 0 16px">${msg||'Only the studio can see orders.'}</p><label class="f">Email<input name="em" type="email" autocomplete="username" required></label><label class="f" style="margin-top:14px">Password<input name="pw" type="password" autocomplete="current-password" required></label><div class="cta"><button class="btn solid" type="submit">Log in</button></div></form>`}
 async function loadRemote(){const r=await fetch(SB_URL+'/rest/v1/orders?select=*&order=id.desc&limit=1000',{headers:sbH(TOK)});if(r.status===401){TOK='';sessionStorage.removeItem('ca-tok');studioLogin('Please log in again.');return false}
  const rows=await r.json();RM={};rows.forEach(x=>RM[x.order_no]={id:x.order_no,_rid:x.id,date:x.created_at.slice(0,10),kind:x.kind,items:x.items||[],total:x.total,name:x.name,phone:x.phone,email:x.email,addr:x.addr,city:x.city,pin:x.pin,note:x.note,pay:x.pay,ref:x.upi_ref,status:x.status,courier:x.courier,awb:x.awb,log:x.status_log});return true}
-async function renderStudio(){if(!remote()&&!DEMO){$('sOut').innerHTML='<p>Orders open soon.</p>';return}
+async function renderStudio(){if(SHEET_URL){$('sOut').innerHTML='<p>Your orders are in your Google Sheet. Open it to confirm payments, change each order’s status and add courier tracking numbers. Customers see the changes on the tracking page.</p>';return}
+ if(!remote()&&!DEMO){$('sOut').innerHTML='<p>Orders open soon.</p>';return}
  if(remote()){if(!TOK){studioLogin();return}$('sOut').innerHTML='<p>Loading orders…</p>';try{if(!await loadRemote())return}catch(e){$('sOut').innerHTML='<p>Could not load orders. Check your connection and reload.</p>';return}}
  const M=SM(),ids=Object.keys(M).sort((a,b)=>(+b.slice(3))-(+a.slice(3)));
  const bar=`<div class="cta" style="margin:0 0 18px"><button class="btn sm" type="button" id="sCsv">Download Excel (CSV)</button>${remote()?'<button class="btn sm" type="button" id="sOutBtn">Log out</button>':''}<span class="note" style="align-self:center">${ids.length} orders</span></div>`;
