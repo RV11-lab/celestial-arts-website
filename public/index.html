@@ -421,7 +421,7 @@ dialog#lb::backdrop{background:#1b0913e6}
 <div class="three">
 <div><img src="img/hexart.jpg" alt="An artist holding two hexagonal red and gold resin pieces" width="900" height="1350" loading="lazy"><div><h3>Logo coasters</h3><p>Your logo or monogram in gold leaf inside each coaster, poured in your brand colours.</p></div></div>
 <div><img src="img/holders.jpg" alt="Blue and gold resin with a gold-leaf centre" width="800" height="1200" loading="lazy"><div><h3>Executive desk sets</h3><p>Phone holder, coaster and paperweight in one matched palette, for leadership and key clients.</p></div></div>
-<div><img src="img/gold.jpg" alt="Clear resin with gold flakes" width="800" height="1000" loading="lazy"><div><h3>Festive and event boxes</h3><p>Curated boxes for festivals, launches and milestones, delivered to each recipient.</p></div></div>
+<div><img src="img/ca-ganesha.jpg" alt="Ganesha resin stands poured in many colours" width="1200" height="1030" loading="lazy"><div><h3>Festive and event boxes</h3><p>Curated boxes for festivals, launches and milestones, delivered to each recipient.</p></div></div>
 </div>
 <div class="trust"><p class="kick">Trusted by teams at</p><div class="clients" id="clients"></div></div>
 <div class="steps4">
@@ -455,7 +455,7 @@ dialog#lb::backdrop{background:#1b0913e6}
 <dialog id="lb" aria-label="Photograph"><button class="lx" type="button" aria-label="Close">&times;</button><button class="lp" type="button" aria-label="Previous photograph">&#8249;</button><img id="lbi" alt=""><p id="lbc"></p><button class="ln" type="button" aria-label="Next photograph">&#8250;</button></dialog>
 
 <section class="band view" id="v-story"><div class="wrap split story">
-<img src="img/studio.jpg" alt="An artist working on a floral resin piece in a bright studio" width="1100" height="733" loading="lazy">
+<img src="img/ca-clock.jpg" alt="Preserved flowers, pearls and gold leaf set in a hand-poured resin dial" width="956" height="1160" loading="lazy">
 <div>
 <h2>Light, held still</h2>
 <p class="lede">Celestial Arts began with a fascination for how resin holds light: colour that drifts like clouds at dusk, gold that catches a lamp, a single flower kept for good.</p>
@@ -567,6 +567,13 @@ if(matchMedia('(pointer: fine)').matches&&!rm){document.body.classList.add('fine
 
 /* shop */
 const P=[
+{id:'lotus',n:'Lotus Tealight Holders',c:'Pooja & festive',d:'Layered resin petals around a gold mesh cup',p:null,img:'ca-lotus',t:'Studio favourite',l:'Layers of hand-poured resin petals, each edged in gold, around a gold mesh cup for a tealight. Shown here in white, blush, lilac and coral.',x:['Holds a standard tealight','Gold-edged petals','Colours made to your choice']},
+{id:'shubh',n:'Shubh Labh Hangings',c:'Pooja & festive',d:'A pair of resin flowers with gold beads',p:null,img:'ca-shubhlabh',l:'Two deep-green resin flowers carrying Shubh and Labh in gold, each with a pearl ring to hang it and a cluster of gold beads below.',x:['Sold as a pair','Pearl ring for hanging','Colours made to your choice']},
+{id:'ganesha',n:'Ganesha Resin Stands',c:'Pooja & festive',d:'Gold Ganesha on a scalloped resin stand',p:null,img:'ca-ganesha',l:'A scalloped resin disc with a gold Ganesha outline, standing on a matching base. Poured in pastel and jewel tones, a favourite return gift.',x:['Stands on its own','Many colours to choose from','Can be made in quantity for return gifts']},
+{id:'rakhi',n:'Resin Rakhis',c:'Pooja & festive',d:'Resin stones framed in gold on braided thread',p:null,img:'ca-rakhis',l:'Each rakhi carries a hand-poured resin stone in pink, turquoise or orange, framed in gold, on braided thread. Pairs with lotus charms and little bells are made too.',x:['Single rakhis and pairs','Colours made to your choice','Made in season, order early']},
+{id:'navkar',n:'Navkar Mantra Plaque',c:'Wall plaques',d:'Green marbled resin with raised gold lettering',p:null,img:'ca-navkar',l:'The Navkar mantra in raised gold letters beneath a seated outline, on resin marbled in green, cream and bronze.',x:['Raised gold lettering','Your own mantra or prayer on request','Made to order']},
+{id:'nameplate',n:'Mantra Nameplate',c:'Wall plaques',d:'Blush resin, gold letters and leaf sprays',p:null,img:'ca-nameplate-card',l:'A long blush-pink resin plaque with the mantra in gold, a red swastik, and gold leaf-and-pearl sprays at each end.',x:['Stands on an easel or hangs','Your own mantra or family name','Made to order']},
+{id:'trays',n:'Gold-Flake Serving Trays',c:'Trays',d:'Wooden trays with a gold-flake resin base',p:null,img:'ca-trays',l:'Wooden trays with cut-out handles, their base filled with milky resin and scattered gold flakes. Shown as a pair.',x:['Wooden frame with handles','Made to order']},
 {id:'ocean',n:'Midnight Ocean Coasters',c:'Coasters',d:'Set of 4, cobalt and teal with gold leaf',p:2400,img:'coasters',t:'Bestseller',l:'Deep cobalt and teal drift into one another like the sea at night, with a heart of real gold leaf. Heat-safe for cups and glasses.',x:['Set of 4, each 10 cm across','Cork backing protects your table','Wipe clean with a soft cloth']},
 {id:'rose',n:'Rose Gold Hexagon Coasters',c:'Coasters',d:'Set of 4, blush resin with gold veins',p:2800,img:'hero',l:'Soft blush resin threaded with veins of gold, cut in a clean hexagon. A quiet, elegant set for the coffee table.',x:['Set of 4, each 10 cm across','Gold-painted edges','Cork backing']},
 {id:'bloom',n:'Pressed Bloom Magnets',c:'Fridge magnets',d:'Set of 3 with real pressed flowers',p:900,img:'magnets',t:'New',l:'Real pressed petals held in crystal-clear resin, so a little garden stays on your fridge all year.',x:['Set of 3, each about 5 cm','Strong neodymium magnet','Flowers vary, each set is unique']},
@@ -575,17 +582,18 @@ const P=[
 {id:'botan',n:'Botanical Phone Holder',c:'Phone holders',d:'Pearl-white with dried flowers',p:1900,img:'bespoke',l:'Pearl-white resin with dried flowers and fine gold, for a desk that feels like spring.',x:['About 9 × 7 cm base','Felt pads underneath','Fits phones with cases']},
 {id:'garden',n:'Garden Bloom Photo Frame',c:'Photo frames',d:'Fresh flowers set in clear resin, 5 × 7 in',p:2200,img:'frames',l:'A clear resin frame bordered with preserved flowers. Slip in a favourite photo, or send us one to set in place.',x:['Holds a 5 × 7 in photo','Stands on its own or hangs','Flowers vary, each frame is unique']},
 {id:'crimson',n:'Crimson Marble Photo Frame',c:'Photo frames',d:'Deep red marbling with gold edges, 4 × 6 in',p:2600,img:'hexart',t:'Limited',l:'Deep crimson marbling finished with hand-gilded edges. Made in small numbers.',x:['Holds a 4 × 6 in photo','Hand-gilded edges','Limited batch']}];
-const cats=['All','Coasters','Fridge magnets','Phone holders','Photo frames'];let cat='All';
+const cats=['All','Pooja & festive','Wall plaques','Trays','Coasters','Fridge magnets','Phone holders','Photo frames'];let cat='All';
 function renderShop(){$('chips').innerHTML=cats.map(c=>`<button type="button" class="chip" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join('');
- $('prods').innerHTML=P.filter(p=>cat==='All'||p.c===cat).map(p=>`<article class="card" data-qv="${p.id}"><div class="im"><img src="img/${p.img}.jpg" alt="${p.n}" loading="lazy" width="800" height="1000">${p.t?`<span class="tag">${p.t}</span>`:''}<button class="quick" type="button" data-qv="${p.id}">Quick view</button></div><h3>${p.n}</h3><div class="meta"><span>${p.d}</span><b>${inr(p.p)}</b></div></article>`).join('')}
+ $('prods').innerHTML=P.filter(p=>cat==='All'||p.c===cat).map(p=>`<article class="card" data-qv="${p.id}"><div class="im"><img src="img/${p.img}.jpg" alt="${p.n}" loading="lazy" width="800" height="1000">${p.t?`<span class="tag">${p.t}</span>`:''}<button class="quick" type="button" data-qv="${p.id}">Quick view</button></div><h3>${p.n}</h3><div class="meta"><span>${p.d}</span><b>${p.p?inr(p.p):'Price on request'}</b></div></article>`).join('')}
 $('chips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){cat=b.dataset.c;renderShop()}});
 renderShop();
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-cat]');if(a){cat=a.dataset.cat;renderShop()}else if(e.target.closest('a[href="#shop"]')&&!e.target.closest('#cart')){cat='All';renderShop()}});
 /* quick view */
 let qq=1,qid=null,lastF=null;
 function openQV(id){const p=P.find(q=>q.id===id);if(!p)return;qid=id;qq=1;lastF=document.activeElement;
- $('qvb').innerHTML=`<button class="qvx" type="button" id="qvx" aria-label="Close">&times;</button><img src="img/${p.img}.jpg" alt="${p.n}" width="800" height="1000"><div class="qvt"><p class="over" style="font:italic 400 18px 'Cormorant Garamond',serif;color:var(--gold)">${p.c}</p><h3 id="qvT">${p.n}</h3><p class="pr">${inr(p.p)}</p><p>${p.l}</p><ul>${p.x.map(i=>`<li>${i}</li>`).join('')}<li>Made to order in 7 to 10 days, gift-boxed</li></ul><label class="f">Initials or a short gift note (optional)<input type="text" id="qvn" maxlength="40" placeholder="For example, A &amp; R"></label><div style="display:flex;gap:14px;align-items:center;margin-top:20px;flex-wrap:wrap"><span class="stepper"><button type="button" data-qq="-1" aria-label="Fewer">−</button><input type="number" id="qvq" min="1" value="1" aria-label="Quantity"><button type="button" data-qq="1" aria-label="More">+</button></span><button class="btn solid" type="button" id="qvAdd">Add to bag</button></div></div>`;
+ $('qvb').innerHTML=`<button class="qvx" type="button" id="qvx" aria-label="Close">&times;</button><img src="img/${p.img}.jpg" alt="${p.n}" width="800" height="1000"><div class="qvt"><p class="over" style="font:italic 400 18px 'Cormorant Garamond',serif;color:var(--gold)">${p.c}</p><h3 id="qvT">${p.n}</h3><p class="pr">${p.p?inr(p.p):'Price on request'}</p><p>${p.l}</p><ul>${p.x.map(i=>`<li>${i}</li>`).join('')}<li>Made to order in 7 to 10 days, gift-boxed</li></ul><label class="f">Initials or a short gift note (optional)<input type="text" id="qvn" maxlength="40" placeholder="For example, A &amp; R"></label>${p.p?`<div style="display:flex;gap:14px;align-items:center;margin-top:20px;flex-wrap:wrap"><span class="stepper"><button type="button" data-qq="-1" aria-label="Fewer">−</button><input type="number" id="qvq" min="1" value="1" aria-label="Quantity"><button type="button" data-qq="1" aria-label="More">+</button></span><button class="btn solid" type="button" id="qvAdd">Add to bag</button></div>`:`<div style="display:flex;gap:14px;align-items:center;margin-top:20px;flex-wrap:wrap"><a class="btn solid" href="#contact" data-enq="${p.id}">Ask about this piece</a></div>`}</div>`;
  $('qv').classList.add('on');$('qvx').focus()}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-enq]');if(!a)return;const p=P.find(q=>q.id===a.dataset.enq);const n=($('qvn')&&$('qvn').value.trim())||'';closeQV();const f=$('cform');if(f&&p){f.t.value='A piece from the collection';f.m.value='I would like to know more about the '+p.n+'.'+(n?' Note: '+n:'')}});
 function closeQV(){if(!$('qv').classList.contains('on'))return;$('qv').classList.remove('on');if(lastF)lastF.focus()}
 document.addEventListener('click',e=>{const c=e.target.closest('[data-qv]');if(c&&!e.target.closest('#qv')){openQV(c.dataset.qv);return}
  if(e.target.id==='qv'||e.target.closest('#qvx'))closeQV();
@@ -862,7 +870,7 @@ $('sOut').addEventListener('click',async e=>{if(e.target.id==='sCsv'){csv();retu
 const CONTENT={
  testimonials:[ /* {quote:'...', name:'Client name', where:'Chennai'} : real words only, with the client's permission */ ],
  clients:[ /* {name:'Company', logo:'img/clients/company.png'} : only with each company's permission */ ],
- founder:{name:'', role:'Founder, Celestial Arts', photo:'', words:''},
+ founder:{name:'', role:'Founder, Celestial Arts', photo:'img/founder.jpg', words:''},
  instagram:'arts_celestial' /* the studio's Instagram handle, without the @ */
 };
 const PH=t=>`<span class="phl">Placeholder</span>${t?`<span>${t}</span>`:''}`;
@@ -873,14 +881,13 @@ const PH=t=>`<span class="phl">Placeholder</span>${t?`<span>${t}</span>`:''}`;
 {const c=CONTENT.clients;$('clients').innerHTML=c.length?c.map(x=>`<div>${x.logo?`<img src="${esc(x.logo)}" alt="${esc(x.name)}" loading="lazy">`:esc(x.name)}</div>`).join('')
  :Array.from({length:6},()=>'<div class="ph">Client logo</div>').join('')}
 /* founder */
-{const f=CONTENT.founder;$('founder').innerHTML=`<div class="fimg ${f.photo?'':'ph'}">${f.photo?`<img src="${esc(f.photo)}" alt="${esc(f.name)}" loading="lazy">`:PH('Founder photograph')}</div>
+{const f=CONTENT.founder;$('founder').innerHTML=`<div class="fimg ${f.photo?'':'ph'}">${f.photo?`<img src="${esc(f.photo)}" alt="${esc(f.name||'The founder of Celestial Arts')}" loading="lazy">`:PH('Founder photograph')}</div>
 <div><p class="kick">From our founder</p>${f.words?`<blockquote>${esc(f.words)}</blockquote>`:`${PH()}<blockquote>A few lines in your own words: why you started Celestial Arts, and what you hope people feel when they hold a piece.</blockquote>`}
 <p class="fsig"><b>${esc(f.name||'Founder name')}</b>${esc(f.role)}</p></div>`}
 /* lookbook */
-{const G=[['hero','Rose gold hexagon coasters','Coasters',1100,1650],['coasters','Midnight ocean coasters','Coasters',800,1200],['bespoke','Pearl-white resin with dried flowers','Bespoke',1100,733],
- ['magnets','Pressed bloom magnets','Magnets',800,1200],['hexart','Crimson marble collection','Bespoke',900,1350],['frames','Garden bloom photo frame','Frames',800,750],
- ['holders','Lagoon phone holder','Phone holders',800,1200],['gold','Clear resin with gold flakes','Corporate',1000,666],['plates','A collection of poured pieces','Bespoke',900,1350],
- ['clients','A coaster for a client','Corporate',1000,666],['floral','Flowers set in resin','Frames',800,533],['pour','Resin being poured in the studio','Bespoke',800,533]];
+{const G=[['ca-lotus','Lotus tealight holders','Pooja & festive',1200,1200],['ca-navkar','Navkar mantra plaque','Wall plaques',935,1200],['ca-shubhlabh','Shubh Labh hangings','Pooja & festive',1200,1200],
+ ['ca-ganesha','Ganesha resin stands','Pooja & festive',1200,1030],['ca-rakhis','Resin rakhis','Pooja & festive',900,1200],['ca-clock','Preserved flowers and gold leaf in resin','Keepsakes',956,1160],
+ ['ca-nameplate','Mantra nameplate','Wall plaques',1200,548],['ca-trays','Gold-flake serving trays','Home',1200,1200]];
  const cats=['All',...new Set(G.map(g=>g[2]))];let cur='All',idx=0;
  $('lbf').innerHTML=cats.map(c=>`<button type="button" data-c="${c}" aria-pressed="${c==='All'}">${c}</button>`).join('');
  $('lbg').innerHTML=G.map((g,i)=>`<button type="button" class="rv" style="--i:${i%6}" data-i="${i}" data-c="${g[2]}"><img src="img/${g[0]}.jpg" alt="${g[1]}" width="${g[3]}" height="${g[4]}" loading="lazy"><span>${g[1]}</span></button>`).join('');
@@ -894,7 +901,7 @@ const PH=t=>`<span class="phl">Placeholder</span>${t?`<span>${t}</span>`:''}`;
  $('lb').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
  /* instagram */
  const h=CONTENT.instagram.replace(/^@/,''),url=h?'https://www.instagram.com/'+encodeURIComponent(h)+'/':'';
- const tiles=['hero','magnets','bespoke','hexart','frames','gold'];
+ const tiles=['ca-lotus','ca-ganesha','ca-shubhlabh','ca-navkar','ca-rakhis','ca-clock'];
  $('ig').innerHTML=`<div class="head" style="margin-bottom:0"><div><p class="kick">On Instagram</p><h2>${h?'@'+esc(h):'Follow the studio'}</h2>${h?'':`<p class="lede">${PH()}<br>Our Instagram handle goes here.</p>`}</div>${url?`<a class="btn" href="${url}" target="_blank" rel="noopener">Follow on Instagram</a>`:''}</div>
  <div class="igg">${tiles.map(t=>url?`<a href="${url}" target="_blank" rel="noopener" aria-label="Open our Instagram"><img src="img/${t}.jpg" alt="" loading="lazy"></a>`:`<div><img src="img/${t}.jpg" alt="" loading="lazy"></div>`).join('')}</div>`}
 
