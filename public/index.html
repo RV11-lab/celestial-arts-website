@@ -342,6 +342,31 @@ dialog#lb::backdrop{background:#1b0913e6}
 .igg img{width:100%;height:100%;object-fit:cover;transition:transform 1s}
 .igg a:hover img{transform:scale(1.06)}
 @media(max-width:860px){.quotes{grid-template-columns:minmax(0,1fr)}.clients{grid-template-columns:repeat(3,minmax(0,1fr))}.pack{grid-template-columns:repeat(3,minmax(0,1fr))}.pack>div:first-child{grid-column:1/-1}.founder{grid-template-columns:minmax(0,1fr)}.fimg{max-width:420px}.igg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* catalogue flipbook */
+.cat{background:radial-gradient(120% 90% at 50% 38%,#4a1832 0%,var(--night) 62%,#1c0914 100%);color:#f1e5dc;overflow:hidden}
+.cat h2{color:#f3e2bd}.cat .lede{color:#d8c2cc}
+.cat .btn{border-color:var(--gold2);color:#f3e2bd}.cat .btn:hover,.cat .btn.solid{background:var(--gold2);border-color:var(--gold2);color:var(--night)}
+.cat{padding-top:44px}.cat-head{text-align:center;margin-bottom:26px}.cat-head h2{margin:2px 0 6px}.cat-head .lede{margin:0 auto;max-width:52ch}
+.stage{position:relative;margin:0 auto;max-width:1120px;padding:0 56px}
+.book{margin:0 auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+.book .pg{background:#f9efe2}.book .pg img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;user-select:none}
+.book .pg.hard{background:#f4e6d2}
+.book .pg::after{content:"";position:absolute;inset:0;pointer-events:none}
+.book .pg.l::after{background:linear-gradient(to left,rgba(60,25,40,.22),rgba(60,25,40,0) 7%)}
+.book .pg.r::after{background:linear-gradient(to right,rgba(60,25,40,.22),rgba(60,25,40,0) 7%)}
+.fl-nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid rgba(232,200,140,.5);background:rgba(42,15,30,.55);color:#f3e2bd;font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center;z-index:5;transition:background .25s,opacity .25s}
+.fl-nav:hover{background:var(--gold2);color:var(--night)}.fl-nav:disabled{opacity:.25;cursor:default;background:rgba(42,15,30,.55);color:#f3e2bd}
+.fl-prev{left:0}.fl-next{right:0}
+.fl-bar{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:26px}
+.fl-count{font:500 14px Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#e8cf9a;min-width:12ch;text-align:center}
+.fl-hint{text-align:center;font-size:13.5px;color:#bfa3b1;margin-top:10px}
+.thumbs{display:flex;gap:10px;justify-content:center;margin-top:26px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
+.thumbs button{flex:none;width:58px;aspect-ratio:1/1.414;padding:0;border:1px solid rgba(232,200,140,.25);background:none;cursor:pointer;opacity:.55;transition:opacity .25s,transform .25s,border-color .25s}
+.thumbs button:hover{opacity:.9;transform:translateY(-2px)}
+.thumbs button[aria-current=true]{opacity:1;border-color:var(--gold2)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.book-load{display:grid;place-items:center;min-height:420px;color:#d8c2cc;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:700px){.cat{padding-top:28px}.cat-head{margin-bottom:18px}.stage{padding:0}.fl-nav{display:none}.thumbs button{width:46px}}
 </style>
 </head>
 <body>
@@ -354,7 +379,7 @@ dialog#lb::backdrop{background:#1b0913e6}
 <div class="pv" id="pv">Preview site: photos, prices and contact details are placeholders.<button type="button" id="pvx" aria-label="Hide this notice">&times;</button></div>
 <header><div class="hd">
 <a class="logo" href="#home" aria-label="Celestial Arts, home"><picture><source srcset="img/logo-h.webp" type="image/webp"><img src="img/logo-h.png" alt="Celestial Arts, art beyond imagination" width="459" height="360"></picture></a>
-<nav class="tabs" aria-label="Main"><a href="#shop">Shop</a><a href="#bespoke">Bespoke</a><a href="#corporate">Corporate</a><a href="#lookbook">Lookbook</a><a href="#story">Our story</a><a href="#contact">Contact</a></nav>
+<nav class="tabs" aria-label="Main"><a href="#shop">Shop</a><a href="#bespoke">Bespoke</a><a href="#corporate">Corporate</a><a href="#lookbook">Lookbook</a><a href="#catalogue">Catalogue</a><a href="#story">Our story</a><a href="#contact">Contact</a></nav>
 <a class="trk" href="#track">Track order</a><button class="bag" id="bagBtn" type="button" aria-label="Open your bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><i id="count">0</i></button>
 </div></header>
 
@@ -454,6 +479,17 @@ dialog#lb::backdrop{background:#1b0913e6}
 </div></section>
 <dialog id="lb" aria-label="Photograph"><button class="lx" type="button" aria-label="Close">&times;</button><button class="lp" type="button" aria-label="Previous photograph">&#8249;</button><img id="lbi" alt=""><p id="lbc"></p><button class="ln" type="button" aria-label="Next photograph">&#8250;</button></dialog>
 
+<section class="band cat view" id="v-catalogue"><div class="wrap">
+<div class="cat-head"><p class="kick">The Collection</p><h2>Our catalogue</h2><p class="lede">Drag a page corner, tap the page edge or use the arrows to turn the pages.</p></div>
+<div class="stage" id="stage">
+<button class="fl-nav fl-prev" id="flPrev" type="button" aria-label="Previous page">&#8249;</button>
+<div class="book" id="book" aria-label="Celestial Arts catalogue, 10 pages"><div class="book-load">Opening the catalogue&hellip;</div></div>
+<button class="fl-nav fl-next" id="flNext" type="button" aria-label="Next page">&#8250;</button>
+</div>
+<div class="fl-bar"><span class="fl-count" id="flCount" aria-live="polite">Cover</span><a class="btn" href="catalogue/Celestial-Arts-Catalogue.pdf" download>Download PDF</a></div>
+<div class="thumbs" id="thumbs" role="group" aria-label="Jump to a page"></div>
+</div></section>
+
 <section class="band view" id="v-story"><div class="wrap split story">
 <img src="img/studio.jpg" alt="An artist working on a floral resin piece in a bright studio" width="1100" height="733" loading="lazy">
 <div>
@@ -525,7 +561,7 @@ dialog#lb::backdrop{background:#1b0913e6}
 <div><a class="logo" href="#home" aria-label="Celestial Arts, home"><img src="img/logo-tile.jpg" alt="Celestial Arts, art beyond imagination" width="900" height="721" loading="lazy"></a><p style="margin-top:16px;max-width:34ch">Hand-poured resin art from Chennai, for homes, gifts and businesses. 6+ years, 11,000+ pieces, every one made by hand.</p></div>
 <div><h4>Shop</h4><ul><li><a href="#shop" data-cat="Coasters">Coasters</a></li><li><a href="#shop" data-cat="Fridge magnets">Fridge magnets</a></li><li><a href="#shop" data-cat="Phone holders">Phone holders</a></li><li><a href="#shop" data-cat="Photo frames">Photo frames</a></li></ul></div>
 <div><h4>Custom orders</h4><ul><li><a href="#bespoke">Design your own</a></li><li><a href="#corporate">Corporate gifting</a></li></ul></div>
-<div><h4>Studio</h4><ul><li><a href="#story">Our story</a></li><li><a href="#lookbook">Lookbook</a></li><li><a href="#contact">Contact</a></li><li><a href="#track">Track your order</a></li><li><a href="#studio">Studio login</a></li></ul></div>
+<div><h4>Studio</h4><ul><li><a href="#story">Our story</a></li><li><a href="#lookbook">Lookbook</a></li><li><a href="#catalogue">Catalogue</a></li><li><a href="#contact">Contact</a></li><li><a href="#track">Track your order</a></li><li><a href="#studio">Studio login</a></li></ul></div>
 </div>
 <div class="fb"><span>&copy; 2026 Celestial Arts</span><span>Preview photographs from Pexels</span></div>
 </div></footer>
@@ -546,7 +582,7 @@ const inr=n=>'₹'+n.toLocaleString('en-IN');
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* tabs */
-const VIEWS=['home','shop','bespoke','corporate','lookbook','story','contact','checkout','track','studio'];
+const VIEWS=['home','shop','bespoke','corporate','lookbook','catalogue','story','contact','checkout','track','studio'];
 let firstRoute=true;function route(){let h=location.hash.slice(1);if(!VIEWS.includes(h))h='home';document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+h));
  if(!firstRoute&&!rm){const s=$('sweep');s.classList.remove('go');void s.offsetWidth;s.classList.add('go')}firstRoute=false;
  document.querySelectorAll('.tabs a').forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0);if(typeof openCart==='function')openCart(false);if(typeof closeQV==='function')closeQV()}
@@ -898,8 +934,29 @@ const PH=t=>`<span class="phl">Placeholder</span>${t?`<span>${t}</span>`:''}`;
  $('ig').innerHTML=`<div class="head" style="margin-bottom:0"><div><p class="kick">On Instagram</p><h2>${h?'@'+esc(h):'Follow the studio'}</h2>${h?'':`<p class="lede">${PH()}<br>Our Instagram handle goes here.</p>`}</div>${url?`<a class="btn" href="${url}" target="_blank" rel="noopener">Follow on Instagram</a>`:''}</div>
  <div class="igg">${tiles.map(t=>url?`<a href="${url}" target="_blank" rel="noopener" aria-label="Open our Instagram"><img src="img/${t}.jpg" alt="" loading="lazy"></a>`:`<div><img src="img/${t}.jpg" alt="" loading="lazy"></div>`).join('')}</div>`}
 
+/* catalogue flipbook: loads the page-turn engine the first time the tab opens */
+const CAT_PAGES=10;let flip=null,flipLoading=false;
+const pgName=i=>i===0?'Cover':i===CAT_PAGES-1?'Back cover':'Page '+(i+1)+' of '+CAT_PAGES;
+function catCount(){if(!flip)return;const i=flip.getCurrentPageIndex(),port=flip.getOrientation()==='portrait';
+ const spread=!port&&i>0&&i<CAT_PAGES-1,a=i%2?i:i-1,on=spread?[a,a+1]:[i];
+ $('flCount').textContent=spread?'Pages '+(a+1)+'–'+(a+2)+' of '+CAT_PAGES:pgName(i);
+ $('flPrev').disabled=i===0;$('flNext').disabled=i>=CAT_PAGES-1||(spread&&a+1>=CAT_PAGES-1);
+ $('thumbs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',on.includes(+b.dataset.p)))}
+function initCatalogue(){if(flip||flipLoading)return;flipLoading=true;
+ $('thumbs').innerHTML=Array.from({length:CAT_PAGES},(_,i)=>{const n=String(i+1).padStart(2,'0');return`<button type="button" data-p="${i}" aria-label="${pgName(i)}"><img src="catalogue/t${n}.webp" alt="" loading="lazy" width="540" height="764"></button>`}).join('');
+ const sc=document.createElement('script');sc.src='js/page-flip.browser.js';sc.onload=()=>{
+  const book=$('book');book.innerHTML=Array.from({length:CAT_PAGES},(_,i)=>{const n=String(i+1).padStart(2,'0'),hard=i===0||i===CAT_PAGES-1;
+   return`<div class="pg${hard?' hard':''} ${i%2?'l':'r'}"${hard?' data-density="hard"':''}><img src="catalogue/p${n}.webp" alt="Catalogue ${pgName(i).toLowerCase()}" width="1075" height="1521"${i>3?' loading="lazy"':''}></div>`}).join('');
+  const sw=$('stage').clientWidth;let bh=Math.round(Math.max(400,Math.min(764,innerHeight-370))),bw=Math.round(bh/1.415);if(sw<700){bw=Math.min(sw,540);bh=Math.round(bw*1.415)}
+  flip=new St.PageFlip(book,{width:bw,height:bh,size:'stretch',minWidth:240,maxWidth:bw,minHeight:340,maxHeight:bh,showCover:true,usePortrait:true,mobileScrollSupport:true,maxShadowOpacity:.55,flippingTime:900,drawShadow:true});
+  flip.loadFromHTML(book.querySelectorAll('.pg'));flip.on('flip',catCount);flip.on('changeOrientation',catCount);catCount()};
+ sc.onerror=()=>{$('book').innerHTML='<div class="book-load">The catalogue could not open. Please use Download PDF.</div>'};document.head.appendChild(sc)}
+$('flPrev').addEventListener('click',()=>flip&&flip.flipPrev());$('flNext').addEventListener('click',()=>flip&&flip.flipNext());
+$('thumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&flip)flip.flip(+b.dataset.p)});
+addEventListener('keydown',e=>{if(!flip||location.hash!=='#catalogue'||e.target.closest('input,textarea,select,dialog'))return;if(e.key==='ArrowRight')flip.flipNext();if(e.key==='ArrowLeft')flip.flipPrev()});
+
 /* view hooks */
-function onView(){const h=location.hash.slice(1);if(h==='checkout'){if(CO.done&&cartLines().length){CO.done=null;CO.step=0}renderCO()}if(h==='studio')renderStudio()}
+function onView(){const h=location.hash.slice(1);if(h==='catalogue')initCatalogue();if(h==='checkout'){if(CO.done&&cartLines().length){CO.done=null;CO.step=0}renderCO()}if(h==='studio')renderStudio()}
 addEventListener('hashchange',onView);onView();
 }
 </script>
