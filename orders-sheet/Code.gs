@@ -53,6 +53,23 @@ function sheet_() {
   return sh;
 }
 
+/** One more than the highest order number so far, so deleting a row never repeats a number. */
+function nextId_(sh) {
+  var props = PropertiesService.getScriptProperties();
+  var max = Number(props.getProperty('lastOrder')) || 1024;
+  if (sh.getLastRow() > 1) sh.getRange(2, 1, sh.getLastRow() - 1, 1).getValues().forEach(function (r) {
+    max = Math.max(max, Number(String(r[0]).replace(/\D/g, '')) || 0);
+  });
+  props.setProperty('lastOrder', String(max + 1));
+  return 'CA-' + (max + 1);
+}
+
+/** An email problem must not make a saved order look failed to the customer. */
+function mail_(subject, text) {
+  try { MailApp.sendEmail(Session.getEffectiveUser().getEmail(), subject, text); }
+  catch (err) { console.error(err); }
+}
+
 function doPost(e) {
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
@@ -62,14 +79,13 @@ function doPost(e) {
       var when = Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyy-MM-dd HH:mm');
       var erow = [when, clip(d.name, 80), clip(d.contact, 120), clip(d.topic, 80), clip(d.message, 2000), 'New'];
       enqSheet_().appendRow(erow);
-      MailApp.sendEmail(Session.getEffectiveUser().getEmail(),
-        'New website enquiry from ' + erow[1] + ' (' + erow[3] + ')',
+      mail_('New website enquiry from ' + erow[1] + ' (' + erow[3] + ')',
         'Name: ' + erow[1] + '\nPhone or email: ' + erow[2] + '\nInterested in: ' + erow[3] +
         '\n\n' + erow[4] + '\n\nOpen your sheet: ' + SpreadsheetApp.getActive().getUrl());
       return json({ ok: true });
     }
     var sh = sheet_();
-    var id = 'CA-' + (1024 + sh.getLastRow());
+    var id = nextId_(sh);
     var today = Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyy-MM-dd');
     var items = (d.items || []).slice(0, 30).map(function (i) {
       return clip(i.n, 120) + ' x ' + (parseInt(i.q, 10) || 1);
@@ -80,8 +96,7 @@ function doPost(e) {
       d.pay === 'upi' ? 'UPI' : d.pay === 'quote' ? 'Send quote' : 'Contact to pay',
       "'" + clip(d.ref, 30), STATUSES[0], '', '', JSON.stringify({ 0: today })];
     sh.appendRow(row);
-    MailApp.sendEmail(Session.getEffectiveUser().getEmail(),
-      'New website order ' + id + ' (Rs ' + row[4] + ')',
+    mail_('New website order ' + id + ' (Rs ' + row[4] + ')',
       'Order ' + id + '\n' + row[2] + '\n\n' + items + '\nTotal: Rs ' + row[4] +
       '\nPayment: ' + row[12] + (d.ref ? ' (ref ' + d.ref + ')' : '') +
       '\n\nName: ' + row[5] + '\nWhatsApp: ' + digits(d.phone) + '\nEmail: ' + row[7] +
