@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Celestial Arts website</title>
+<title>Celestial Arts | Handmade resin art, Chennai</title>
 <meta name="description" content="Hand-poured resin coasters, magnets, phone holders and photo frames, made in Chennai. Custom orders and corporate gifting.">
 <meta property="og:title" content="Celestial Arts, art beyond imagination">
 <meta property="og:description" content="Hand-poured resin keepsakes, finished in gold. Made by hand in Chennai.">
@@ -476,8 +476,9 @@ dialog#lb::backdrop{background:#1b0913e6}
 <h2>Talk to us</h2>
 <p class="lede">Questions, gifts or a custom order. We reply within one working day.</p>
 <dl class="cdl">
-<div><dt>WhatsApp</dt><dd>+91 90000 00000</dd></div>
-<div><dt>Email</dt><dd>hello@celestialarts.in</dd></div>
+<div id="cWa" hidden><dt>WhatsApp</dt><dd></dd></div>
+<div id="cEm" hidden><dt>Email</dt><dd></dd></div>
+<div><dt>Instagram</dt><dd><a href="https://www.instagram.com/arts_celestial/" target="_blank" rel="noopener">@arts_celestial</a></dd></div>
 <div><dt>Studio</dt><dd>Chennai, by appointment</dd></div>
 <div><dt>Hours</dt><dd>Monday to Saturday, 11 am to 7 pm</dd></div>
 </dl>
@@ -491,7 +492,7 @@ dialog#lb::backdrop{background:#1b0913e6}
 </form>
 </div></section>
 <section class="band view" id="v-checkout"><div class="wrap">
-<div class="head"><div><h2>Checkout</h2><p class="lede">Two short steps. Pay by UPI or ask us to call you, and we confirm everything on WhatsApp.</p></div></div>
+<div class="head"><div><h2>Checkout</h2><p class="lede">Two short steps. We confirm everything with you on WhatsApp.</p></div></div>
 <div class="co"><div id="coMain"></div><aside class="cosum" id="coSum" aria-label="Order summary"></aside></div>
 </div></section>
 
@@ -545,6 +546,17 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const inr=n=>'₹'+n.toLocaleString('en-IN');
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* ===== Studio content: fill these in and the site updates itself =====
+   Until something is filled in, the site shows a clearly marked placeholder. */
+const CONTENT={
+ testimonials:[ /* {quote:'...', name:'Client name', where:'Chennai'} : real words only, with the client's permission */ ],
+ clients:[ /* {name:'Company', logo:'img/clients/company.png'} : only with each company's permission */ ],
+ founder:{name:'', role:'Founder, Celestial Arts', photo:'', words:''},
+ whatsapp:'', /* 10 digits, for example '9840012345' */
+ email:'',
+ upiQr:'', /* path to the studio's real UPI QR image. Empty = UPI is not offered at checkout */
+ instagram:'arts_celestial' /* the studio's Instagram handle, without the @ */
+};
 /* tabs */
 const VIEWS=['home','shop','bespoke','corporate','lookbook','story','contact','checkout','track','studio'];
 let firstRoute=true;function route(){let h=location.hash.slice(1);if(!VIEWS.includes(h))h='home';document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+h));
@@ -600,7 +612,7 @@ function renderCart(){const ids=Object.keys(cart).filter(k=>P.find(p=>p.id===k)&
  if(!ids.length){$('lines').innerHTML='<p class="empty">Your bag is empty.<br>Find something beautiful in the collection.</p>';$('cfoot').innerHTML='<a class="btn solid" href="#shop" id="toShop">Browse the collection</a>';return}
  const sub=ids.reduce((s,k)=>s+cart[k]*P.find(p=>p.id===k).p,0);
  $('lines').innerHTML=ids.map(k=>{const p=P.find(q=>q.id===k);return `<div class="line"><img src="img/${p.img}.jpg" alt="" width="72" height="72"><div><b>${p.n}</b><small>${inr(p.p)} each</small><div class="qty"><button type="button" data-dec="${k}" aria-label="One fewer">−</button><span>${cart[k]}</span><button type="button" data-inc="${k}" aria-label="One more">+</button></div></div><div style="text-align:right"><b>${inr(p.p*cart[k])}</b><button class="rm" type="button" data-rm="${k}">Remove</button></div></div>`}).join('');
- $('cfoot').innerHTML=`<div class="row"><span>Subtotal</span><b>${inr(sub)}</b></div><div class="row"><span>Gift box and card</span><span>Included</span></div><div class="row"><span>Delivery</span><span>${sub>=3000?'Free':'Calculated at checkout'}</span></div><button class="btn solid" type="button" id="checkout">Checkout</button><p class="note" style="margin:0">Pay by UPI, or ask us to contact you.</p>`}
+ $('cfoot').innerHTML=`<div class="row"><span>Subtotal</span><b>${inr(sub)}</b></div><div class="row"><span>Gift box and card</span><span>Included</span></div><div class="row"><span>Delivery</span><span>${sub>=3000?'Free':'Calculated at checkout'}</span></div><button class="btn solid" type="button" id="checkout">Checkout</button><p class="note" style="margin:0">We confirm payment with you on WhatsApp.</p>`}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-add],#cart [data-inc],#cart [data-dec],#cart [data-rm],#checkout,#toShop');if(!t)return;
  if(t.dataset.add){cart[t.dataset.add]=(cart[t.dataset.add]||0)+1;toast(P.find(p=>p.id===t.dataset.add).n+' added to your bag')}
  if(t.dataset.inc)cart[t.dataset.inc]++;
@@ -618,7 +630,7 @@ $('pvx').onclick=()=>$('pv').remove();
 $('cform').addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(!f.n.value.trim()||!f.c.value.trim()){$('cnote').textContent='Please add your name and a phone number or email.';return}const nm=f.n.value.trim(),btn=f.querySelector('button[type=submit]');
  if(!SHEET_URL){$('cnote').textContent='Thank you, '+nm+'. This is a preview, so nothing was sent. Once the site is live, your enquiry will reach the studio directly.';return}
  btn.disabled=true;btn.textContent='Sending…';$('cnote').textContent='';
- fetch(SHEET_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'enquiry',name:nm,contact:f.c.value.trim(),topic:f.t.value,message:f.m.value.trim(),items:[{n:'Enquiry: '+f.t.value,q:1}],phone:f.c.value,pay:'contact',note:f.m.value.trim()})}).then(r=>r.json()).then(r=>{if(!r.ok)throw 0;f.reset();btn.textContent='Sent';$('cnote').textContent='Thank you, '+nm+'. Your message has reached the studio. We reply within one working day.'}).catch(()=>{btn.disabled=false;btn.textContent='Send enquiry';$('cnote').textContent='Sorry, that did not go through. Please try again or message us on WhatsApp.'})});
+ fetch(SHEET_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'enquiry',name:nm,contact:f.c.value.trim(),topic:f.t.value,message:f.m.value.trim(),items:[{n:'Enquiry: '+f.t.value,q:1}],phone:f.c.value,pay:'contact',note:f.m.value.trim()})}).then(r=>r.json()).then(r=>{if(!r.ok)throw 0;f.reset();btn.disabled=false;btn.textContent='Send enquiry';$('cnote').textContent='Thank you, '+nm+'. Your message has reached the studio. We reply within one working day.'}).catch(()=>{btn.disabled=false;btn.textContent='Send enquiry';$('cnote').textContent='Sorry, that did not go through. Please try again or message us on WhatsApp.'})});
 renderCart();
 
 /* custom order wizard */
@@ -633,17 +645,17 @@ const PRE=[['Plum and blush',['Plum','Blush','Gold']],['Rose quartz',['Rose','Bl
 let poolDrop=()=>{},poolSay=()=>{};
 const INC=[['Gold leaf',150],['Pearls',200],['Dried flowers',250],['Name or initials',100],['Gift box upgrade',300]];
 const NAMES=['PIECE','SIZE AND QUANTITY','COLOURS','DETAILS','REVIEW'];
-const W={step:0,piece:null,size:0,qty:1,cols:[],inc:[],text:'',file:'',notes:'',name:'',contact:'',date:''};
+const W={step:0,piece:null,size:0,qty:1,cols:[],inc:[],text:'',notes:'',name:'',contact:'',date:''};
 const piece=()=>PIECES.find(p=>p.k===W.piece);
 function price(){const p=piece();if(!p)return 0;const each=p.base+p.sizes[W.size][1]+W.inc.reduce((s,i)=>s+INC[i][1],0);return each*W.qty}
-const ok=()=>[W.piece,W.qty>=1,W.cols.length>0,true,W.name.trim()&&W.contact.trim()][W.step];
+const ok=()=>[W.piece,W.qty>=(W.piece==='corp'?25:1),W.cols.length>0,true,W.name.trim()&&W.contact.replace(/\D/g,'').length>=10][W.step];
 function body(){const p=piece();
  if(W.step===0)return `<div class="stp"><h3>Choose your piece</h3><p>Pick the base piece you would like us to make.</p><div class="picks">${PIECES.map(x=>`<button type="button" class="pick" data-piece="${x.k}" aria-pressed="${W.piece===x.k}"><img src="img/${x.img}.jpg" alt="" width="300" height="300" loading="lazy"><b>${x.n}</b><small>${x.d}</small></button>`).join('')}</div></div>`;
  if(W.step===1)return `<div class="stp"><h3>Size and quantity</h3><p>${esc(p.n)}: choose a size and how many ${p.unit} you need.</p><div class="opts">${p.sizes.map((s,i)=>`<button type="button" class="opt" data-size="${i}" aria-pressed="${W.size===i}">${s[0]}${s[1]?` <small>+${inr(s[1])}</small>`:''}</button>`).join('')}</div><label class="f" style="margin-top:24px">Quantity<br><span class="stepper"><button type="button" data-q="-1" aria-label="Fewer">−</button><input type="number" id="wq" min="1" value="${W.qty}" aria-label="Quantity"><button type="button" data-q="1" aria-label="More">+</button></span></label>${W.piece==='corp'?'<p class="note">Corporate orders start at 25 pieces. Larger orders receive volume pricing.</p>':''}</div>`;
  if(W.step===2)return `<div class="stp"><h3>Choose your colours</h3><p>Drop colours into the resin and stir them, or start from one of our house palettes.</p><div class="opts">${PRE.map((c,i)=>`<button type="button" class="opt" data-pre="${i}"><i style="background:linear-gradient(135deg,${c[1].map(n=>HEX[n]).join(',')})"></i>${c[0]}</button>`).join('')}</div><div id="poolSlot"></div></div>`;
- if(W.step===3)return `<div class="stp"><h3>Personal details</h3><p>Add inclusions and anything you would like set into the resin.</p><div class="opts">${INC.map((c,i)=>`<button type="button" class="opt" data-inc="${i}" aria-pressed="${W.inc.includes(i)}">${c[0]} <small>+${inr(c[1])}</small></button>`).join('')}</div><div class="fl" style="margin-top:22px"><label class="f">Name, initials or date in gold<input type="text" id="wt" maxlength="40" value="${esc(W.text)}" placeholder="For example, A &amp; R, 14.02.2027"></label><label class="f">${W.piece==='corp'?'Your logo':'A reference photo'} (optional)<input type="file" id="wf" accept="image/*,.pdf,.svg"></label><label class="f full">Anything else<textarea id="wn" placeholder="Occasion, brand colours, flowers you would like preserved">${esc(W.notes)}</textarea></label></div>${W.file?`<p class="note">Attached: ${esc(W.file)}</p>`:''}</div>`;
+ if(W.step===3)return `<div class="stp"><h3>Personal details</h3><p>Add inclusions and anything you would like set into the resin.</p><div class="opts">${INC.map((c,i)=>`<button type="button" class="opt" data-inc="${i}" aria-pressed="${W.inc.includes(i)}">${c[0]} <small>+${inr(c[1])}</small></button>`).join('')}</div><div class="fl" style="margin-top:22px"><label class="f">Name, initials or date in gold<input type="text" id="wt" maxlength="40" value="${esc(W.text)}" placeholder="For example, A &amp; R, 14.02.2027"></label><p class="note" style="margin:0;align-self:end">${W.piece==='corp'?'Your logo':'A reference photo'}: we will ask you for it on WhatsApp once we have your request.</p><label class="f full">Anything else<textarea id="wn" placeholder="Occasion, brand colours, flowers you would like preserved">${esc(W.notes)}</textarea></label></div></div>`;
  return `<div class="stp"><h3>Review your order</h3><p>Check the details, then tell us how to reach you.</p><dl class="sum">${summary().map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl><div class="fl"><label class="f">Your name<input type="text" id="wname" autocomplete="name" value="${esc(W.name)}"></label><label class="f">WhatsApp number<input type="tel" inputmode="tel" id="wcon" autocomplete="tel" value="${esc(W.contact)}"></label><label class="f">Needed by (optional)<input type="date" id="wdate" value="${esc(W.date)}"></label></div><div id="wdone"></div></div>`}
-function summary(){const p=piece();return [['Piece',p.n],['Size',p.sizes[W.size][0]],['Quantity',W.qty+' '+p.unit],['Colours',W.cols.join(', ')],['Inclusions',W.inc.map(i=>INC[i][0]).join(', ')||'None'],...(W.text?[['In gold',W.text]]:[]),...(W.file?[['Attachment',W.file]]:[]),...(W.notes?[['Notes',W.notes]]:[]),['Estimate',inr(price())]]}
+function summary(){const p=piece();return [['Piece',p.n],['Size',p.sizes[W.size][0]],['Quantity',W.qty+' '+p.unit],['Colours',W.cols.join(', ')],['Inclusions',W.inc.map(i=>INC[i][0]).join(', ')||'None'],...(W.text?[['In gold',W.text]]:[]),...(W.notes?[['Notes',W.notes]]:[]),['Estimate',inr(price())]]}
 function draw(){$('stepNo').textContent=`STEP ${W.step+1} OF 5`;$('stepName').textContent=NAMES[W.step];$('barFill').style.width=(W.step+1)*20+'%';
  $('stepBody').innerHTML=body();if(W.step===2){$('poolSlot').append($('poolBox'));poolSay()}else $('park').append($('poolBox'));$('back').style.visibility=W.step?'visible':'hidden';$('next').textContent=W.step===4?'Send my order request':'Continue';sync()}
 function sync(){$('next').disabled=!ok();$('est').innerHTML=W.piece?`Estimate<b>${inr(price())}</b>`:''}
@@ -656,7 +668,6 @@ $('wiz').addEventListener('click',e=>{const t=e.target.closest('[data-piece],[da
  const y=scrollY;draw();scrollTo(0,y)});
 $('wiz').addEventListener('input',e=>{const id=e.target.id,v=e.target.value;
  if(id==='wq')W.qty=Math.max(1,parseInt(v)||1);if(id==='wt')W.text=v;if(id==='wn')W.notes=v;if(id==='wname')W.name=v;if(id==='wcon')W.contact=v;if(id==='wdate')W.date=v;sync()});
-$('wiz').addEventListener('change',e=>{if(e.target.id==='wf'){W.file=e.target.files[0]?.name||'';draw()}});
 $('back').onclick=()=>{if(W.step){W.step--;draw();$('wiz').scrollIntoView({block:'start'})}};
 $('next').onclick=()=>{if(!ok())return;if(W.step<4){W.step++;draw();$('wiz').scrollIntoView({block:'start'});return}
  if(W.sent)return;const id=newId(),p=piece();W.sent=id;
@@ -776,12 +787,12 @@ function notify(o){/* live site: sends email + WhatsApp alert to the studio here
 function timeline(o){return `<ol class="tl">${ST.map((s,i)=>`<li class="${i<o.status?'d':i===o.status?'c':''}">${i===0&&o.kind==='custom'?'Request received':s}${o.log&&o.log[i]?` <small>${fmtD(o.log[i])}${i===o.status?' · '+(i===0&&o.kind==='custom'?'We will send your final price and payment QR on WhatsApp.':STN[i]):''}</small>`:''}${i===4&&o.status>=4&&o.awb?`<small>${esc(o.courier||'Courier')} tracking number: ${esc(o.awb)}</small>`:''}</li>`).join('')}</ol>`}
 
 /* checkout */
-let CO={step:0,name:'',phone:'',email:'',addr:'',city:'Chennai',pin:'',note:'',pay:'upi',ref:'',done:null};
+let CO={step:0,name:'',phone:'',email:'',addr:'',city:'Chennai',pin:'',note:'',pay:CONTENT.upiQr?'upi':'contact',ref:'',done:null};
 const cartLines=()=>Object.keys(cart).filter(k=>cart[k]>0&&P.find(p=>p.id===k)).map(k=>{const p=P.find(q=>q.id===k);return {n:p.n,q:cart[k],p:p.p}});
 const cartTotal=()=>cartLines().reduce((s,l)=>s+l.q*l.p,0);
 function renderCO(){
  if(CO.done){const o=OD[CO.done];$('coSum').innerHTML=sumHTML(o.items,o.total);
-  $('coMain').innerHTML=`<div class="cstep"><span class="kick">Thank you, ${esc(o.name.split(' ')[0])}</span><p style="margin-top:12px">Your order number is</p><p class="oid">${o.id}</p><p>${o.pay==='upi'?'We will check your UPI payment and confirm on WhatsApp, usually within a few hours.':'We will contact you on WhatsApp shortly to arrange payment.'} Keep your order number to follow your piece as it is made.</p>${timeline(o)}<div class="cta" style="margin-top:8px"><a class="btn solid" href="#track" data-track="${o.id}">Track this order</a><button class="btn" type="button" id="waSend">Send order on WhatsApp</button></div><p class="note" id="waNote"></p></div>`;return}
+  $('coMain').innerHTML=`<div class="cstep"><span class="kick">Thank you, ${esc(o.name.split(' ')[0])}</span><p style="margin-top:12px">Your order number is</p><p class="oid">${o.id}</p><p>${o.pay==='upi'?'We will check your UPI payment and confirm on WhatsApp, usually within a few hours.':'We will contact you on WhatsApp shortly to arrange payment.'} Keep your order number to follow your piece as it is made.</p>${timeline(o)}<div class="cta" style="margin-top:8px"><a class="btn solid" href="#track" data-track="${o.id}">Track this order</a>${CONTENT.whatsapp?`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/91${CONTENT.whatsapp}?text=${encodeURIComponent('Order '+o.id+': '+o.items.map(i=>i.n+' x '+i.q).join(', '))}">Send order on WhatsApp</a>`:''}</div></div>`;return}
  const L=cartLines();if(!L.length){$('coSum').innerHTML='';$('coMain').innerHTML='<div class="cstep"><h3>Your bag is empty</h3><p>Add something from the collection to check out.</p><div class="cta"><a class="btn solid" href="#shop">Browse the collection</a></div></div>';return}
  $('coSum').innerHTML=sumHTML(L,cartTotal());
  if(!ORDERS_URL&&!DEMO){$('coMain').innerHTML='<div class="cstep"><h3>Online ordering opens very soon</h3><p>Until then, please message us on WhatsApp with the pieces in your bag and we will take your order personally.</p><div class="cta"><a class="btn solid" href="#contact">Contact us</a></div></div>';return}
@@ -796,9 +807,9 @@ function renderCO(){
 <p class="err" id="coErr" aria-live="polite"></p><div class="cta"><button class="btn solid" type="submit">Continue to payment</button></div></form>`;return}
  const t=cartTotal();
  $('coMain').innerHTML=`<div class="cstep"><span class="kick">Step 2 of 2</span><h3>Payment</h3><div class="pay" role="radiogroup">
-<label><input type="radio" name="pay" value="upi" ${CO.pay==='upi'?'checked':''}><div><b>Pay now by UPI</b><span>Scan the QR with GPay, PhonePe, Paytm or any UPI app.</span></div></label>
+${CONTENT.upiQr?`<label><input type="radio" name="pay" value="upi" ${CO.pay==='upi'?'checked':''}><div><b>Pay now by UPI</b><span>Scan the QR with GPay, PhonePe, Paytm or any UPI app.</span></div></label>`:''}
 <label><input type="radio" name="pay" value="contact" ${CO.pay==='contact'?'checked':''}><div><b>Contact me to pay</b><span>We will WhatsApp you to arrange payment before we begin.</span></div></label></div>
-${CO.pay==='upi'?`<div class="upi"><img src="img/upi-sample.svg" alt="Sample UPI QR code" width="200" height="200"><div><p>Amount to pay</p><b>${inr(t)}</b><p class="note" style="margin:6px 0 0">Sample QR for this preview. Your real UPI QR goes here.</p></div></div>
+${CO.pay==='upi'?`<div class="upi"><img src="${esc(CONTENT.upiQr)}" alt="UPI QR code" width="200" height="200"><div><p>Amount to pay</p><b>${inr(t)}</b></div></div>
 <label class="f">UPI reference number (optional)<input id="coRef" inputmode="numeric" maxlength="22" value="${esc(CO.ref)}" placeholder="12-digit number shown after paying"></label><p class="note">This helps us match your payment faster.</p>`:''}
 <div class="wnav" style="border:0;padding-top:8px"><button class="btn" type="button" id="coBack">Back</button><span></span><button class="btn solid" type="button" id="coPlace">${CO.pay==='upi'?'I have paid, place order':'Place order'}</button></div></div>`}
 function sumHTML(L,t){return `<h3>Your order</h3>${L.map(l=>`<div class="row"><span>${esc(l.n)} × ${l.q}</span><span>${inr(l.q*l.p)}</span></div>`).join('')}<div class="row"><span>Gift box and card</span><span>Included</span></div><div class="row"><span>Delivery</span><span>${t>=3000?'Free':'Confirmed on WhatsApp'}</span></div><div class="row tot"><span>Total</span><b>${inr(t)}</b></div>`}
@@ -813,7 +824,6 @@ document.addEventListener('click',e=>{const t=e.target;
   const fin=id=>{o.id=id;OD[id]=o;saveO();cart={};save();renderCart();CO.done=id;renderCO();scrollTo(0,0);notify(o)};
   if(!ORDERS_URL){if(DEMO)fin(newId());else{t.disabled=true;t.insertAdjacentHTML('afterend','<div class="note">'+SOON+'</div>')}return}
   t.disabled=true;t.textContent='Placing your order…';sendOrder(o).then(r=>{if(!r.ok)throw 0;fin(r.id)}).catch(()=>{t.disabled=false;t.textContent='Try again';toast('Sorry, that did not go through. Please try again or WhatsApp us.')})}
- if(t.id==='waSend')$('waNote').textContent='Preview: once your WhatsApp number is added, this opens WhatsApp with the order details ready to send to the studio.';
  const tr=t.closest('[data-track]');if(tr){$('tid').value=tr.dataset.track;const o=OD[tr.dataset.track];if(o)$('tph').value=o.phone;setTimeout(()=>showTrack(),0)}});
 
 /* tracking */
@@ -857,14 +867,6 @@ $('sOut').addEventListener('click',async e=>{if(e.target.id==='sCsv'){csv();retu
  o.courier=c;o.awb=a;saveO();renderStudio();toast(o.id+' updated. The customer sees it on the tracking page.')});
 
 
-/* ===== Studio content: fill these in and the site updates itself =====
-   Until something is filled in, the site shows a clearly marked placeholder. */
-const CONTENT={
- testimonials:[ /* {quote:'...', name:'Client name', where:'Chennai'} : real words only, with the client's permission */ ],
- clients:[ /* {name:'Company', logo:'img/clients/company.png'} : only with each company's permission */ ],
- founder:{name:'', role:'Founder, Celestial Arts', photo:'', words:''},
- instagram:'arts_celestial' /* the studio's Instagram handle, without the @ */
-};
 const PH=t=>`<span class="phl">Placeholder</span>${t?`<span>${t}</span>`:''}`;
 /* testimonials */
 {const q=CONTENT.testimonials;$('quotes').innerHTML=(q.length?q:[null,null,null]).map((t,i)=>t?`<figure class="rv" style="--i:${i}"><blockquote>${esc(t.quote)}</blockquote><figcaption><b>${esc(t.name)}</b>${esc(t.where||'')}</figcaption></figure>`
@@ -897,6 +899,9 @@ const PH=t=>`<span class="phl">Placeholder</span>${t?`<span>${t}</span>`:''}`;
  const tiles=['hero','magnets','bespoke','hexart','frames','gold'];
  $('ig').innerHTML=`<div class="head" style="margin-bottom:0"><div><p class="kick">On Instagram</p><h2>${h?'@'+esc(h):'Follow the studio'}</h2>${h?'':`<p class="lede">${PH()}<br>Our Instagram handle goes here.</p>`}</div>${url?`<a class="btn" href="${url}" target="_blank" rel="noopener">Follow on Instagram</a>`:''}</div>
  <div class="igg">${tiles.map(t=>url?`<a href="${url}" target="_blank" rel="noopener" aria-label="Open our Instagram"><img src="img/${t}.jpg" alt="" loading="lazy"></a>`:`<div><img src="img/${t}.jpg" alt="" loading="lazy"></div>`).join('')}</div>`}
+
+if(CONTENT.whatsapp){$('cWa').hidden=false;$('cWa').querySelector('dd').innerHTML=`<a href="https://wa.me/91${CONTENT.whatsapp}" target="_blank" rel="noopener">+91 ${esc(CONTENT.whatsapp)}</a>`}
+if(CONTENT.email){$('cEm').hidden=false;$('cEm').querySelector('dd').innerHTML=`<a href="mailto:${esc(CONTENT.email)}">${esc(CONTENT.email)}</a>`}
 
 /* view hooks */
 function onView(){const h=location.hash.slice(1);if(h==='checkout'){if(CO.done&&cartLines().length){CO.done=null;CO.step=0}renderCO()}if(h==='studio')renderStudio()}
